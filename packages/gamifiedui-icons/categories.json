@@ -147,6 +147,13 @@
     "hans": "饮食"
   },
   {
+    "id": "taste",
+    "group": "life",
+    "en": "Tastes and textures",
+    "hant": "味道與口感",
+    "hans": "味道与口感"
+  },
+  {
     "id": "clothing",
     "group": "life",
     "en": "Clothing",

@@ -1,0 +1,74 @@
+/* Icon-and-number stat, for when a sentence would say less than the number:
+   <span class="gx-stat gx-stat-hp" title="HP 32 of 40" aria-label="HP 32 of 40">
+     <span class="gx-icon gx-i-heart" aria-hidden="true"></span>32</span>.
+   The icon is decoration, so the words belong in aria-label (and title for pointer users).
+   Tones colour the icon only, so the number keeps the surface's contrast. gx-stat-chip frames
+   one on its own; gx-stats lays several out in a wrapping row. */
+@layer components {
+  .gx-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-family: var(--font-gx);
+    font-size: var(--gx-text-sm);
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--gx-stat-fg, inherit);
+  }
+
+  .gx-stat > .gx-icon {
+    color: var(--gx-stat-tone, currentColor);
+  }
+
+  .gx-stat-hp {
+    --gx-stat-tone: var(--color-gx-hp);
+  }
+
+  .gx-stat-mp {
+    --gx-stat-tone: var(--color-gx-mp);
+  }
+
+  .gx-stat-xp {
+    --gx-stat-tone: var(--color-gx-xp);
+  }
+
+  .gx-stat-gold {
+    --gx-stat-tone: var(--color-gx-gold);
+  }
+
+  .gx-stat-good {
+    --gx-stat-tone: var(--color-gx-success);
+  }
+
+  .gx-stat-bad {
+    --gx-stat-tone: var(--color-gx-danger);
+    --gx-stat-fg: var(--color-gx-danger);
+  }
+
+  .gx-stat-muted {
+    opacity: 0.6;
+  }
+
+  .gx-stat-chip {
+    min-height: 1.75rem;
+    margin: var(--gx-px);
+    padding: 0.25rem 0.5rem;
+    background: color-mix(in oklab, var(--color-gx-surface) 85%, white);
+    box-shadow:
+      0 calc(-1 * var(--gx-line, var(--gx-px))) 0 0 var(--color-gx-frame, var(--color-gx-ink)),
+      0 var(--gx-line, var(--gx-px)) 0 0 var(--color-gx-frame, var(--color-gx-ink)),
+      var(--gx-line, var(--gx-px)) 0 0 0 var(--color-gx-frame, var(--color-gx-ink)),
+      calc(-1 * var(--gx-line, var(--gx-px))) 0 0 0 var(--color-gx-frame, var(--color-gx-ink));
+  }
+
+  .gx-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

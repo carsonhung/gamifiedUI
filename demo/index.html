@@ -459,6 +459,41 @@
               </div>
             </section>
           </div>
+          <section class="gx-panel" aria-labelledby="picks-title">
+            <h3 id="picks-title" class="gx-panel-title" data-i18n="picksTitle">Stats, picks and versus</h3>
+            <p class="text-sm" data-i18n="picksIntro">Icons and numbers instead of sentences: the words live in aria-label and title.</p>
+            <ul class="gx-stats mt-3">
+              <li><span class="gx-stat gx-stat-hp" data-i18n-label="statHp" title="HP 32 of 40" aria-label="HP 32 of 40"><span class="gx-icon gx-i-heart" aria-hidden="true"></span>32/40</span></li>
+              <li><span class="gx-stat gx-stat-mp" data-i18n-label="statEnergy" title="Energy 12" aria-label="Energy 12"><span class="gx-icon gx-i-bolt" aria-hidden="true"></span>12</span></li>
+              <li><span class="gx-stat gx-stat-xp" data-i18n-label="statQuality" title="Quality 80" aria-label="Quality 80"><span class="gx-icon gx-i-star" aria-hidden="true"></span>80</span></li>
+              <li><span class="gx-stat gx-stat-gold" data-i18n-label="statPrice" title="Price 300" aria-label="Price 300"><span class="gx-icon gx-i-coin" aria-hidden="true"></span>300</span></li>
+              <li><span class="gx-stat gx-stat-bad" data-i18n-label="statDue" title="Due in 2 days" aria-label="Due in 2 days"><span class="gx-icon gx-i-hourglass" aria-hidden="true"></span>2</span></li>
+            </ul>
+            <ul class="gx-stats mt-3" data-i18n-label="tastesLabel" aria-label="Tastes and textures">
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteFluffy" aria-label="Fluffy"><span class="gx-icon gx-i-fluffy" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteCrunchy" aria-label="Crunchy"><span class="gx-icon gx-i-crunchy" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteAroma" aria-label="Aroma"><span class="gx-icon gx-i-aroma" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteBouncy" aria-label="Bouncy"><span class="gx-icon gx-i-bouncy" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteRich" aria-label="Rich"><span class="gx-icon gx-i-rich" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteSilky" aria-label="Silky"><span class="gx-icon gx-i-silky" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteWok" aria-label="Wok"><span class="gx-icon gx-i-wok" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteCandy" aria-label="Sweet"><span class="gx-icon gx-i-candy" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteChili" aria-label="Spicy"><span class="gx-icon gx-i-chili" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteHomemade" aria-label="Homemade"><span class="gx-icon gx-i-homemade" aria-hidden="true"></span></span></li>
+            </ul>
+            <h4 class="font-gx text-xs mt-4" data-i18n="pickDishTitle">Pick a dish</h4>
+            <div id="dish-picker" class="gx-picker" role="group" data-i18n-label="pickDishTitle" aria-label="Pick a dish">
+              <button type="button" class="gx-pick" aria-pressed="true" data-score="84" data-i18n-label="pickEggWaffle" aria-label="Egg waffle, quality 84"><span class="gx-pick-art"><span class="gx-icon gx-i-egg-waffle" aria-hidden="true"></span></span><span class="gx-pick-label">84</span></button>
+              <button type="button" class="gx-pick" aria-pressed="false" data-score="62" data-i18n-label="pickFishball" aria-label="Fish balls, quality 62, 2 left"><span class="gx-pick-art"><span class="gx-icon gx-i-fishball" aria-hidden="true"></span></span><span class="gx-pick-label">62</span><span class="gx-pick-badge">2</span></button>
+              <button type="button" class="gx-pick" aria-pressed="false" data-score="71" data-i18n-label="pickEggTart" aria-label="Egg tart, quality 71"><span class="gx-pick-art"><span class="gx-icon gx-i-egg-tart" aria-hidden="true"></span></span><span class="gx-pick-label">71</span></button>
+              <button type="button" class="gx-pick" disabled data-i18n-label="pickMilkTea" aria-label="Milk tea, already served"><span class="gx-pick-art"><span class="gx-icon gx-i-milk-tea" aria-hidden="true"></span></span><span class="gx-pick-label">90</span></button>
+            </div>
+            <div class="gx-versus mt-4" id="dish-versus">
+              <span class="gx-versus-side"><span class="gx-icon gx-icon-sm gx-i-crowd" aria-hidden="true"></span><span id="versus-us">84</span></span>
+              <span class="gx-versus-track" id="versus-track" role="meter" aria-valuemin="0" aria-valuemax="100"></span>
+              <span class="gx-versus-side"><span id="versus-them">70</span><span class="gx-icon gx-icon-sm gx-i-boss" aria-hidden="true"></span></span>
+            </div>
+          </section>
           <section class="gx-panel" aria-labelledby="hud-title" data-code-extra="reward">
             <h3 id="hud-title" class="gx-panel-title" data-i18n="hudTitle">HUD</h3>
             <div class="grid gap-6 md:grid-cols-2">

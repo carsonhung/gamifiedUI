@@ -1,0 +1,134 @@
+/* Pick one (or several) by picture instead of from a dropdown:
+   <div class="gx-picker" role="group" aria-label="Dish for the judge">
+     <button class="gx-pick" type="button" aria-pressed="true" aria-label="Fish balls, quality 80">
+       <span class="gx-pick-art"><span class="gx-icon gx-i-fishball"></span></span>
+       <span class="gx-pick-label">80</span>
+       <span class="gx-pick-badge">2</span>
+     </button>
+   </div>
+   The tile shows only a picture and a short label, so put the full name in aria-label. Use
+   disabled (not just dimming) for tiles that cannot be picked, and say why in title.
+   --gx-pick-size sets the tile width; gx-picker-lg doubles the art for portraits. */
+@layer components {
+  .gx-picker {
+    --gx-pick-size: calc(var(--gx-px) * 16);
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--gx-px) * 2);
+    margin: 0;
+    padding: var(--gx-px);
+  }
+
+  .gx-picker-lg {
+    --gx-pick-size: calc(var(--gx-px) * 24);
+  }
+
+  .gx-pick {
+    --gx-pick-frame: var(--gx-rarity, var(--color-gx-frame, var(--color-gx-ink)));
+    --gx-pick-lift: var(--gx-depth);
+
+    position: relative;
+    display: inline-grid;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    align-content: center;
+    gap: 0.125rem;
+    width: var(--gx-pick-size, calc(var(--gx-px) * 16));
+    min-height: 2.75rem;
+    margin: var(--gx-px) var(--gx-px) calc(var(--gx-px) + var(--gx-depth));
+    padding: 0.375rem 0.25rem;
+    border: 0;
+    font-family: var(--font-gx);
+    font-size: var(--gx-text-sm);
+    line-height: 1.25;
+    color: var(--color-gx-on-surface);
+    background: color-mix(in oklab, var(--color-gx-surface) 80%, white);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow:
+      0 calc(-1 * var(--gx-line, var(--gx-px))) 0 0 var(--gx-pick-frame),
+      0 var(--gx-line, var(--gx-px)) 0 0 var(--gx-pick-frame),
+      var(--gx-line, var(--gx-px)) 0 0 0 var(--gx-pick-frame),
+      calc(-1 * var(--gx-line, var(--gx-px))) 0 0 0 var(--gx-pick-frame),
+      0 calc(var(--gx-line, var(--gx-px)) + var(--gx-pick-lift)) 0 0 var(--color-gx-ink);
+    transition: translate var(--gx-motion-fast) steps(2, end);
+  }
+
+  .gx-pick:focus-visible {
+    outline: var(--gx-focus-width, var(--gx-px)) solid var(--color-gx-focus);
+    outline-offset: calc(var(--gx-px) * 2);
+  }
+
+  .gx-pick:active:not(:disabled) {
+    --gx-pick-lift: 0px;
+    translate: 0 var(--gx-depth);
+  }
+
+  .gx-pick[aria-pressed="true"],
+  .gx-pick[aria-checked="true"] {
+    --gx-pick-frame: var(--color-gx-accent);
+    --gx-pick-lift: 0px;
+    translate: 0 var(--gx-depth);
+    background: color-mix(in oklab, var(--color-gx-surface) 65%, var(--color-gx-accent));
+  }
+
+  .gx-pick:disabled {
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: 0.45;
+  }
+
+  .gx-pick-art {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 1.75rem;
+    font-size: 1.5rem;
+    image-rendering: pixelated;
+  }
+
+  .gx-picker-lg .gx-pick-art {
+    min-height: 3rem;
+    font-size: 2.25rem;
+  }
+
+  .gx-pick-art > :is(img, svg, canvas) {
+    display: block;
+    width: 100%;
+    max-height: calc(var(--gx-pick-size, calc(var(--gx-px) * 16)) - 0.5rem);
+    object-fit: contain;
+  }
+
+  .gx-pick-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gx-pick-label:empty {
+    display: none;
+  }
+
+  .gx-pick-badge {
+    position: absolute;
+    inset-block-start: calc(var(--gx-px) * -1);
+    inset-inline-end: calc(var(--gx-px) * -1);
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    padding: 0 0.125rem;
+    font-size: 0.625rem;
+    line-height: 1;
+    color: var(--color-gx-on-primary);
+    background: var(--color-gx-primary);
+    box-shadow: 0 0 0 var(--gx-line, var(--gx-px)) var(--color-gx-ink);
+  }
+
+  .gx-pick-badge:empty {
+    display: none;
+  }
+}

@@ -78,6 +78,9 @@ Any other value can be set inline: `style="--gx-sprite-frames: 24"`. For Chinese
 | `gx-drawer` | `<dialog>` opened with `showModal()` | `gx-drawer-start` |
 | `gx-stepper` / `gx-step` | `<ol>`; `data-state="cleared\|current\|locked"` | `gx-step-node` |
 | `gx-chip` | `<span>`, or `<button aria-pressed>` for a filter | tones as buttons |
+| `gx-stat` | icon + number, words in `aria-label` and `title`; `gx-stats` is a wrapping row | `gx-stat-{hp,mp,xp,gold,good,bad,muted}`, `gx-stat-chip` |
+| `gx-picker` / `gx-pick` | `role="group"` of `<button aria-pressed>` tiles: `gx-pick-art`, a short `gx-pick-label`, an optional corner `gx-pick-badge`; `disabled` for tiles that cannot be picked | `gx-picker-lg`, `--gx-pick-size` |
+| `gx-versus` | two `gx-versus-side` numbers around a `gx-versus-track` (`role="meter"`); the middle tick is a tie; `data-lead` marks the leader | `--gx-versus` (0..1, our share), `--gx-versus-us`, `--gx-versus-them` |
 | `gx-divider` | `<hr>` | `gx-divider-text` (a labelled divider) |
 | `gx-skeleton` | placeholder inside `aria-busy="true"` | `gx-skeleton-{text,avatar,block}`, `--gx-skeleton-w` |
 | `gx-rating` | `role="img"` + `aria-label`, `style="--gx-value: 3"` | `gx-rating-stars`, `gx-rating-{sm,lg}`, `--gx-rating-max` |

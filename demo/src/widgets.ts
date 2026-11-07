@@ -430,7 +430,40 @@ function setupIconGallery(): void {
   render();
 }
 
+function setupPicks(): void {
+  const picker = byId('dish-picker');
+  const track = byId('versus-track');
+  const usLabel = byId('versus-us');
+  const themLabel = byId('versus-them');
+  const rival = Number(themLabel.textContent);
+
+  const render = (): void => {
+    const picked = picker.querySelector<HTMLElement>('[aria-pressed="true"]');
+    const us = Number(picked?.dataset.score ?? 0);
+    const share = us / (us + rival);
+    usLabel.textContent = String(us);
+    usLabel.parentElement?.toggleAttribute('data-lead', us > rival);
+    themLabel.parentElement?.toggleAttribute('data-lead', us <= rival);
+    track.style.setProperty('--gx-versus', share.toFixed(3));
+    track.setAttribute('aria-valuenow', String(Math.round(share * 100)));
+    track.setAttribute('aria-label', t('versusLabel', { us, them: rival }));
+    document.querySelectorAll<HTMLElement>('.gx-stat[data-i18n-label][title]').forEach((stat) => {
+      stat.title = stat.getAttribute('aria-label') ?? '';
+    });
+  };
+
+  picker.addEventListener('click', (event) => {
+    const pick = (event.target as Element).closest<HTMLButtonElement>('.gx-pick');
+    if (!pick || pick.disabled) return;
+    picker.querySelectorAll('.gx-pick').forEach((other) => other.setAttribute('aria-pressed', String(other === pick)));
+    render();
+  });
+  onLocaleChange(render);
+  render();
+}
+
 export function setupGameWidgets(targetSrc: string): void {
+  setupPicks();
   setupMenus();
   setupSettings();
   setupLeaderboard();

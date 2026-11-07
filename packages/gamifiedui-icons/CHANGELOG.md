@@ -4,6 +4,10 @@
 
 - New `whatsapp`, `facebook`, `threads` and `x-com` icons (one-colour pixel marks for share buttons) in the communication category.
 - New `basket` icon (a woven basket with a handle) in the shop category, animated with `bob`.
+- New `taste` category (Tastes and textures, in the life group) with 10 icons for food games:
+  `fluffy`, `crunchy`, `aroma`, `bouncy`, `rich`, `silky`, `wok`, `candy`, `chili` and
+  `homemade`.
+- New `bubbles` (nature), `layers` (actions) and `crowd` (people) icons.
 
 ## 0.2.0
 

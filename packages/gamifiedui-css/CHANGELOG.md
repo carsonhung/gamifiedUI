@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Stats: `gx-stat`, an icon and a number for when a sentence would say less (HP, price, days
+  left), with icon tones `gx-stat-{hp,mp,xp,gold,good,bad}`, `gx-stat-muted`, a framed
+  `gx-stat-chip`, and `gx-stats` for a wrapping row.
+- Picker: `gx-picker` holds `gx-pick` tiles (`gx-pick-art`, `gx-pick-label`, `gx-pick-badge`)
+  to choose by picture instead of from a dropdown; `aria-pressed` raises the accent frame,
+  `disabled` greys a tile, `gx-picker-lg` and `--gx-pick-size` resize them.
+- Versus: `gx-versus`, a head-to-head bar whose `--gx-versus` share fills from the start in
+  `--gx-versus-us` and the rest in `--gx-versus-them`, with a tie tick in the middle and
+  `data-lead` on the leading side.
+
 - Day cycle: `gx-daycycle`, a framed window on the sky with a `gx-daycycle-wheel` that carries
   the sun and moon icons round behind a line of hills. `--gx-daycycle-turn` (degrees) turns the
   wheel in stepped motion, `data-part="morning|noon|afternoon|evening|night"` recolours the sky,

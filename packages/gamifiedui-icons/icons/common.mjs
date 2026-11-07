@@ -2714,4 +2714,133 @@ export default [
       '..#####..#####..', '...###....###...', '................', '................',
     ],
   },
+  {
+    name: 'fluffy', en: 'Fluffy', hant: '鬆軟', hans: '松软',
+    rows: grid((x, y) => {
+      const puff = Math.hypot(x - 4.5, y - 8.5) <= 3.3 || Math.hypot(x - 8, y - 6) <= 4 || Math.hypot(x - 11.5, y - 8.5) <= 3.3;
+      if (!puff && !(x >= 2 && x <= 13 && y >= 8 && y <= 12)) return '.';
+      return (x + 2 * y) % 5 === 0 && y >= 4 && y <= 11 ? '+' : '#';
+    }),
+  },
+  {
+    name: 'crunchy', en: 'Crunchy', hant: '脆', hans: '脆',
+    rows: grid((x, y) => {
+      if (y === 14) return x === 3 || x === 6 || x === 11 ? '#' : '.';
+      if (x < 1 || x > 14 || y < 1 || y > 12) return '.';
+      const crack = 7 + [0, 1, 0, -1][y % 4];
+      if (x === crack) return '.';
+      return x % 4 === 3 && y % 4 === 3 ? '.' : '#';
+    }),
+  },
+  {
+    name: 'aroma', en: 'Aroma', hant: '香氣', hans: '香气',
+    rows: grid((x, y) => {
+      if (y < 1 || y > 13) return '.';
+      for (const cx of [2, 7, 12]) {
+        const at = Math.round(cx + Math.sin(y * 0.8) * 1.2);
+        if (x === at || x === at + 1) return y < 3 ? '+' : '#';
+      }
+      return '.';
+    }),
+  },
+  {
+    name: 'bouncy', en: 'Bouncy', hant: '彈牙', hans: '弹牙',
+    rows: grid((x, y) => {
+      if (Math.hypot(x - 7.5, y - 5) <= 3.8) return Math.hypot(x - 6.2, y - 3.6) <= 1.1 ? '+' : '#';
+      if (y === 10 && (x === 4 || x === 11)) return '#';
+      if (y === 11 && (x === 3 || x === 12)) return '#';
+      if (y === 13) return x >= 4 && x <= 11 ? '+' : '.';
+      return y === 14 && x >= 1 && x <= 14 ? '#' : '.';
+    }),
+  },
+  {
+    name: 'rich', en: 'Rich', hant: '濃郁', hans: '浓郁',
+    rows: grid((x, y) => {
+      if (y <= 3) return y >= 1 && x >= 1 && x <= 14 ? '#' : '.';
+      for (const [cx, end] of [[3.5, 6], [7.5, 10], [11.5, 7]]) {
+        if (Math.abs(x - cx) <= 1 && y <= end) return '#';
+        if (Math.hypot(x - cx, y - end - 0.5) <= 1.9) return '#';
+      }
+      return '.';
+    }),
+  },
+  {
+    name: 'silky', en: 'Silky', hant: '滑', hans: '滑',
+    rows: grid((x, y) => {
+      const wave = (shift) => 6 + shift + Math.sin(x * 0.5) * 2.5;
+      if (Math.abs(y - wave(0)) <= 1.3) return '#';
+      return Math.abs(y - wave(5)) <= 0.8 ? '+' : '.';
+    }),
+  },
+  {
+    name: 'wok', en: 'Wok', hant: '鑊', hans: '锅',
+    rows: grid((x, y) => {
+      if (y >= 9 && y <= 13 && ((x - 7) / 6) ** 2 + ((y - 8.5) / 4.5) ** 2 <= 1) return '#';
+      if (y === 9 && x >= 13) return '#';
+      if (y === 8 && x === 15) return '#';
+      for (const [cx, top] of [[4, 4], [7, 1], [10, 3]]) {
+        const half = ((y - top) / (7 - top)) * 1.8 + 0.4;
+        if (y >= top && y <= 7 && Math.abs(x - cx) <= half) return '#';
+      }
+      return '.';
+    }),
+  },
+  {
+    name: 'candy', en: 'Candy', hant: '糖果', hans: '糖果',
+    rows: grid((x, y) => {
+      const d = Math.hypot(x - 7.5, y - 7.5);
+      if (d <= 3.6) return (x + y) % 3 === 0 ? '+' : '#';
+      const side = Math.min(x, 15 - x);
+      return side >= 0 && side <= 3 && Math.abs(y - 7.5) <= (4 - side) * 0.9 + 0.5 && d > 4.4 ? '#' : '.';
+    }),
+  },
+  {
+    name: 'chili', en: 'Chili', hant: '辣椒', hans: '辣椒',
+    rows: [
+      '...........#....', '..........#.....', '.........###....', '........#####...',
+      '........######..', '.......#######..', '......#######...', '.....#######....',
+      '....#######.....', '...#######......', '..#######.......', '..######........',
+      '.#####..........', '.####...........', '.##.............', '................',
+    ],
+  },
+  {
+    name: 'homemade', en: 'Homemade', hant: '家常', hans: '家常', mirror: true,
+    rows: [
+      '.......#', '......##', '.....###', '....####', '...#####', '..######', '.#######', '########',
+      '..#.....', '..#..##.', '..#.####', '..#..###', '..#...##', '..#....#', '..######', '........',
+    ],
+  },
+  {
+    name: 'bubbles', en: 'Bubbles', hant: '泡泡', hans: '泡泡',
+    rows: grid((x, y) => {
+      for (const [cx, cy, r] of [[5.5, 9.5, 4.2], [11.5, 4.5, 2.8], [12, 12, 1.6]]) {
+        const d = Math.hypot(x - cx, y - cy);
+        if (Math.abs(d - r) <= 0.6) return '#';
+        if (Math.hypot(x - cx + r * 0.45, y - cy + r * 0.45) <= r * 0.2 + 0.3) return '+';
+      }
+      return '.';
+    }),
+  },
+  {
+    name: 'layers', en: 'Layers', hant: '層次', hans: '层次',
+    rows: grid((x, y) => {
+      const half = 3.5 * (1 - Math.abs(x - 7.5) / 7.5);
+      if (Math.abs(y - 4) <= half) return '#';
+      const below = y - 4 - half;
+      return (below >= 1.5 && below <= 3) || (below >= 4.5 && below <= 6) ? '#' : '.';
+    }),
+  },
+  {
+    name: 'crowd', en: 'Crowd', hant: '人群', hans: '人群',
+    rows: grid((x, y) => {
+      if (Math.hypot(x - 7.5, y - 4) <= 2.4) return '#';
+      if (y >= 8 && y <= 13 && Math.hypot(x - 7.5, y - 12) <= 5) return '#';
+      for (const cx of [2.5, 12.5]) {
+        if (Math.abs(x - cx) > 2.6) continue;
+        if (Math.hypot(x - cx, y - 5.5) <= 1.9) return '+';
+        if (y >= 9 && y <= 13 && Math.hypot(x - cx, y - 13) <= 3.4) return '+';
+      }
+      return '.';
+    }),
+  },
 ];

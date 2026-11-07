@@ -48,6 +48,8 @@ export const DEFAULTS = {
   shark: 'nudge-right', sleep: 'float', bedroom: 'bob', dress: 'wiggle', male: 'pulse', female: 'pulse', armchair: 'bob',
   notebook: 'wiggle', paper: 'bob', paint: 'wiggle', drawing: 'swing', window: 'pulse', glass: 'wiggle',
   earphone: 'beat', laptop: 'bob', desktop: 'bob',
+  fluffy: 'float', crunchy: 'shake', aroma: 'float', rich: 'nudge-down', silky: 'float', wok: 'shake', candy: 'wiggle',
+  chili: 'wiggle', homemade: 'pulse', bubbles: 'float', layers: 'pulse', crowd: 'beat',
   chair: 'bob', classroom: 'pulse', lecture: 'bob', blackboard: 'pulse', bowl: 'bob', teacher: 'bob',
   police: 'bob', soldier: 'nudge-up', king: 'pop', queen: 'pop', prince: 'bob', princess: 'bob',
   vegetable: 'wiggle', sandwich: 'bob', coffee: 'wiggle', tea: 'wiggle', alcohol: 'wiggle',

@@ -21,7 +21,7 @@ export default [
     id: 'actions', group: 'interface', en: 'Actions', hant: '操作', hans: '操作',
     icons: [
       'check', 'close', 'plus', 'minus', 'create', 'edit', 'copy', 'share', 'trash', 'filter', 'reload', 'bookmark',
-      'flag', 'eye', 'gear', 'user', 'lock',
+      'flag', 'eye', 'gear', 'user', 'lock', 'layers',
     ],
   },
   {
@@ -91,12 +91,12 @@ export default [
   },
   {
     id: 'nature', group: 'world', en: 'Nature and materials', hant: '自然與材料', hans: '自然与材料',
-    icons: ['smoke', 'water', 'sea', 'sand', 'mountain', 'solar-panel', 'plant', 'tree', 'flowers', 'herbs', 'wood', 'metal'],
+    icons: ['smoke', 'bubbles', 'water', 'sea', 'sand', 'mountain', 'solar-panel', 'plant', 'tree', 'flowers', 'herbs', 'wood', 'metal'],
   },
 
   {
     id: 'people', group: 'life', en: 'People', hant: '人物', hans: '人物',
-    icons: ['male', 'female', 'boy', 'girl', 'student', 'teacher', 'doctor', 'nurse', 'chef', 'blacksmith', 'police', 'soldier', 'pirate', 'king', 'queen', 'prince', 'princess'],
+    icons: ['male', 'female', 'crowd', 'boy', 'girl', 'student', 'teacher', 'doctor', 'nurse', 'chef', 'blacksmith', 'police', 'soldier', 'pirate', 'king', 'queen', 'prince', 'princess'],
   },
   {
     id: 'living', group: 'life', en: 'Home', hant: '家居', hans: '家居',
@@ -105,6 +105,10 @@ export default [
   {
     id: 'food', group: 'life', en: 'Food and drink', hant: '飲食', hans: '饮食',
     icons: ['bread', 'sandwich', 'food', 'meat', 'vegetable', 'bowl', 'drink', 'coffee', 'tea', 'alcohol', 'bottle', 'mug', 'cup', 'glass'],
+  },
+  {
+    id: 'taste', group: 'life', en: 'Tastes and textures', hant: '味道與口感', hans: '味道与口感',
+    icons: ['fluffy', 'crunchy', 'aroma', 'bouncy', 'rich', 'silky', 'wok', 'candy', 'chili', 'homemade'],
   },
   {
     id: 'clothing', group: 'life', en: 'Clothing', hant: '服飾', hans: '服饰',

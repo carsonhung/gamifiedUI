@@ -2835,6 +2835,123 @@
     "motion": "wiggle"
   },
   {
+    "name": "fluffy",
+    "set": "common",
+    "en": "Fluffy",
+    "hant": "鬆軟",
+    "hans": "松软",
+    "category": "taste",
+    "motion": "float"
+  },
+  {
+    "name": "crunchy",
+    "set": "common",
+    "en": "Crunchy",
+    "hant": "脆",
+    "hans": "脆",
+    "category": "taste",
+    "motion": "shake"
+  },
+  {
+    "name": "aroma",
+    "set": "common",
+    "en": "Aroma",
+    "hant": "香氣",
+    "hans": "香气",
+    "category": "taste",
+    "motion": "float"
+  },
+  {
+    "name": "bouncy",
+    "set": "common",
+    "en": "Bouncy",
+    "hant": "彈牙",
+    "hans": "弹牙",
+    "category": "taste",
+    "motion": "bob"
+  },
+  {
+    "name": "rich",
+    "set": "common",
+    "en": "Rich",
+    "hant": "濃郁",
+    "hans": "浓郁",
+    "category": "taste",
+    "motion": "nudge-down"
+  },
+  {
+    "name": "silky",
+    "set": "common",
+    "en": "Silky",
+    "hant": "滑",
+    "hans": "滑",
+    "category": "taste",
+    "motion": "float"
+  },
+  {
+    "name": "wok",
+    "set": "common",
+    "en": "Wok",
+    "hant": "鑊",
+    "hans": "锅",
+    "category": "taste",
+    "motion": "shake"
+  },
+  {
+    "name": "candy",
+    "set": "common",
+    "en": "Candy",
+    "hant": "糖果",
+    "hans": "糖果",
+    "category": "taste",
+    "motion": "wiggle"
+  },
+  {
+    "name": "chili",
+    "set": "common",
+    "en": "Chili",
+    "hant": "辣椒",
+    "hans": "辣椒",
+    "category": "taste",
+    "motion": "wiggle"
+  },
+  {
+    "name": "homemade",
+    "set": "common",
+    "en": "Homemade",
+    "hant": "家常",
+    "hans": "家常",
+    "category": "taste",
+    "motion": "pulse"
+  },
+  {
+    "name": "bubbles",
+    "set": "common",
+    "en": "Bubbles",
+    "hant": "泡泡",
+    "hans": "泡泡",
+    "category": "nature",
+    "motion": "float"
+  },
+  {
+    "name": "layers",
+    "set": "common",
+    "en": "Layers",
+    "hant": "層次",
+    "hans": "层次",
+    "category": "actions",
+    "motion": "pulse"
+  },
+  {
+    "name": "crowd",
+    "set": "common",
+    "en": "Crowd",
+    "hant": "人群",
+    "hans": "人群",
+    "category": "people",
+    "motion": "beat"
+  },
+  {
     "name": "smile",
     "set": "emoji",
     "en": "Smile",
