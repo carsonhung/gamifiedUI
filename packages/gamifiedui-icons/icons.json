@@ -477,6 +477,42 @@
     "motion": "pulse"
   },
   {
+    "name": "whatsapp",
+    "set": "common",
+    "en": "WhatsApp",
+    "hant": "WhatsApp",
+    "hans": "WhatsApp",
+    "category": "communication",
+    "motion": "bob"
+  },
+  {
+    "name": "facebook",
+    "set": "common",
+    "en": "Facebook",
+    "hant": "Facebook",
+    "hans": "Facebook",
+    "category": "communication",
+    "motion": "bob"
+  },
+  {
+    "name": "threads",
+    "set": "common",
+    "en": "Threads",
+    "hant": "Threads",
+    "hans": "Threads",
+    "category": "communication",
+    "motion": "bob"
+  },
+  {
+    "name": "x-com",
+    "set": "common",
+    "en": "X (Twitter)",
+    "hant": "X（Twitter）",
+    "hans": "X（Twitter）",
+    "category": "communication",
+    "motion": "bob"
+  },
+  {
     "name": "eye",
     "set": "common",
     "en": "Show",

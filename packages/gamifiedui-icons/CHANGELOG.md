@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New `whatsapp`, `facebook`, `threads` and `x-com` icons (one-colour pixel marks for share buttons) in the communication category.
 - New `basket` icon (a woven basket with a handle) in the shop category, animated with `bob`.
 
 ## 0.2.0

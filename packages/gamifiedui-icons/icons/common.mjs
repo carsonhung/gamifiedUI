@@ -504,6 +504,45 @@ export default [
     ],
   },
   {
+    name: 'whatsapp', en: 'WhatsApp', hant: 'WhatsApp', hans: 'WhatsApp',
+    rows: grid((x, y) => {
+      const isTail = (y === 13 && x >= 1 && x <= 3) || (y === 14 && x <= 2) || (y === 12 && x === 3);
+      if (isTail) return '#';
+      const ring = Math.hypot(x - 8, y - 7.5);
+      if (ring >= 5.6 && ring <= 7.1 && !(x <= 3 && y >= 11)) return '#';
+      if (Math.hypot(x - 5.5, y - 5) <= 1.3 || Math.hypot(x - 10.5, y - 10) <= 1.3) return '#';
+      return x === y && x >= 6 && x <= 9 ? '#' : '.';
+    }),
+  },
+  {
+    name: 'facebook', en: 'Facebook', hant: 'Facebook', hans: 'Facebook',
+    rows: grid((x, y) => {
+      if (x < 1 || x > 14 || y < 1 || y > 14) return '.';
+      if ((x === 1 || x === 14) && (y === 1 || y === 14)) return '.';
+      const isF = (x >= 9 && x <= 10 && y >= 4) || (y === 3 && x >= 10 && x <= 12) || (y >= 6 && y <= 7 && x >= 7 && x <= 12);
+      return isF ? '.' : '#';
+    }),
+  },
+  {
+    name: 'threads', en: 'Threads', hant: 'Threads', hans: 'Threads',
+    rows: grid((x, y) => {
+      const outer = Math.hypot(x - 7.5, y - 7.5);
+      if (outer >= 6 && outer <= 7.1 && !(x >= 12 && y >= 9 && y <= 12)) return '#';
+      const inner = Math.hypot(x - 7.5, y - 8);
+      if (inner >= 1.6 && inner <= 2.6 && x <= 9) return '#';
+      if ((x === 10 && y >= 5 && y <= 10) || (y === 11 && x >= 11 && x <= 12)) return '#';
+      return x === 13 && y === 10 ? '#' : '.';
+    }),
+  },
+  {
+    name: 'x-com', en: 'X (Twitter)', hant: 'X（Twitter）', hans: 'X（Twitter）',
+    rows: grid((x, y) => {
+      if (y < 2 || y > 13) return '.';
+      if (Math.abs(x - y) <= 1) return '#';
+      return x + y === 15 && (y <= 5 || y >= 10) ? '#' : '.';
+    }),
+  },
+  {
     name: 'eye', en: 'Show', hant: '顯示', hans: '显示',
     rows: [
       '................', '................', '................', '................',

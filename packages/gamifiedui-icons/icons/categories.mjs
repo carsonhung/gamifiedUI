@@ -37,7 +37,7 @@ export default [
   },
   {
     id: 'communication', group: 'interface', en: 'Communication', hant: '通訊', hans: '通讯',
-    icons: ['mail', 'chat', 'phone', 'globe', 'bell', 'bell-ring', 'typing'],
+    icons: ['mail', 'chat', 'phone', 'globe', 'bell', 'bell-ring', 'typing', 'whatsapp', 'facebook', 'threads', 'x-com'],
   },
   {
     id: 'files', group: 'interface', en: 'Files', hant: '檔案', hans: '文件',
