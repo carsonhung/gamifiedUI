@@ -540,6 +540,15 @@
     "motion": "nudge-right"
   },
   {
+    "name": "exit",
+    "set": "common",
+    "en": "Exit",
+    "hant": "離開",
+    "hans": "离开",
+    "category": "navigation",
+    "motion": "nudge-right"
+  },
+  {
     "name": "cart",
     "set": "common",
     "en": "Cart",
@@ -2952,6 +2961,105 @@
     "motion": "beat"
   },
   {
+    "name": "neon-sign",
+    "set": "common",
+    "en": "Neon sign",
+    "hant": "招牌",
+    "hans": "招牌",
+    "category": "shopping",
+    "motion": "blink"
+  },
+  {
+    "name": "egg",
+    "set": "common",
+    "en": "Egg",
+    "hant": "雞蛋",
+    "hans": "鸡蛋",
+    "category": "food",
+    "motion": "bob"
+  },
+  {
+    "name": "shrimp",
+    "set": "common",
+    "en": "Shrimp",
+    "hant": "蝦",
+    "hans": "虾",
+    "category": "food",
+    "motion": "wiggle"
+  },
+  {
+    "name": "tofu",
+    "set": "common",
+    "en": "Tofu",
+    "hant": "豆腐",
+    "hans": "豆腐",
+    "category": "food",
+    "motion": "bob"
+  },
+  {
+    "name": "noodles",
+    "set": "common",
+    "en": "Noodles",
+    "hant": "麵",
+    "hans": "面条",
+    "category": "food",
+    "motion": "wiggle"
+  },
+  {
+    "name": "flour",
+    "set": "common",
+    "en": "Flour",
+    "hant": "麵粉",
+    "hans": "面粉",
+    "category": "food",
+    "motion": "bob"
+  },
+  {
+    "name": "soybean",
+    "set": "common",
+    "en": "Soybeans",
+    "hant": "黃豆",
+    "hans": "黄豆",
+    "category": "food",
+    "motion": "bob"
+  },
+  {
+    "name": "price-tag",
+    "set": "common",
+    "en": "Price tag",
+    "hant": "價錢牌",
+    "hans": "价签",
+    "category": "shopping",
+    "motion": "swing"
+  },
+  {
+    "name": "queue",
+    "set": "common",
+    "en": "Queue",
+    "hant": "排隊",
+    "hans": "排队",
+    "category": "people",
+    "motion": "nudge-right"
+  },
+  {
+    "name": "handshake",
+    "set": "common",
+    "en": "Handshake",
+    "hant": "握手",
+    "hans": "握手",
+    "category": "people",
+    "motion": "wiggle"
+  },
+  {
+    "name": "cash-register",
+    "set": "common",
+    "en": "Cash register",
+    "hant": "收銀機",
+    "hans": "收银机",
+    "category": "shopping",
+    "motion": "bob"
+  },
+  {
     "name": "smile",
     "set": "emoji",
     "en": "Smile",
@@ -3236,6 +3344,114 @@
     "en": "Rice bowl",
     "hant": "飯碗",
     "hans": "饭碗",
+    "category": "hong-kong",
+    "motion": "bob"
+  },
+  {
+    "name": "grid-waffle",
+    "set": "hk",
+    "en": "Grid waffle",
+    "hant": "格仔餅",
+    "hans": "格子饼",
+    "category": "hong-kong",
+    "motion": "bob"
+  },
+  {
+    "name": "stinky-tofu",
+    "set": "hk",
+    "en": "Stinky tofu",
+    "hant": "臭豆腐",
+    "hans": "臭豆腐",
+    "category": "hong-kong",
+    "motion": "float"
+  },
+  {
+    "name": "siu-mai",
+    "set": "hk",
+    "en": "Siu mai",
+    "hant": "燒賣",
+    "hans": "烧卖",
+    "category": "hong-kong",
+    "motion": "bob"
+  },
+  {
+    "name": "xiaolongbao",
+    "set": "hk",
+    "en": "Xiaolongbao",
+    "hant": "小籠包",
+    "hans": "小笼包",
+    "category": "hong-kong",
+    "motion": "pulse"
+  },
+  {
+    "name": "char-siu-bao",
+    "set": "hk",
+    "en": "Char siu bao",
+    "hant": "叉燒包",
+    "hans": "叉烧包",
+    "category": "hong-kong",
+    "motion": "pulse"
+  },
+  {
+    "name": "har-gow",
+    "set": "hk",
+    "en": "Har gow",
+    "hant": "蝦餃",
+    "hans": "虾饺",
+    "category": "hong-kong",
+    "motion": "wiggle"
+  },
+  {
+    "name": "tofu-pudding",
+    "set": "hk",
+    "en": "Tofu pudding",
+    "hant": "豆腐花",
+    "hans": "豆花",
+    "category": "hong-kong",
+    "motion": "bob"
+  },
+  {
+    "name": "chestnut",
+    "set": "hk",
+    "en": "Chestnut",
+    "hant": "栗子",
+    "hans": "栗子",
+    "category": "hong-kong",
+    "motion": "bob"
+  },
+  {
+    "name": "street-soup",
+    "set": "hk",
+    "en": "Street soup",
+    "hant": "碗仔翅",
+    "hans": "碗仔翅",
+    "category": "hong-kong",
+    "motion": "bob"
+  },
+  {
+    "name": "bowl-pudding",
+    "set": "hk",
+    "en": "Bowl pudding",
+    "hant": "砵仔糕",
+    "hans": "钵仔糕",
+    "category": "hong-kong",
+    "motion": "bob"
+  },
+  {
+    "name": "fortune-sticks",
+    "set": "hk",
+    "en": "Fortune sticks",
+    "hant": "籤筒",
+    "hans": "签筒",
+    "category": "hong-kong",
+    "motion": "wiggle"
+  },
+  {
+    "name": "herbal-jelly",
+    "set": "hk",
+    "en": "Herbal jelly",
+    "hant": "龜苓膏",
+    "hans": "龟苓膏",
     "category": "hong-kong",
     "motion": "bob"
   },

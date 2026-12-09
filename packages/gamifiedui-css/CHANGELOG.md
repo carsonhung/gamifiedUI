@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Chip: `gx-chip-flat` drops the pixel frame from a static chip that only states a fact, so
+  the framed look is left to chips and buttons that can be pressed. Tones and `gx-rarity-*`
+  tint a flat chip instead of filling it.
+- Badge: `gx-badge-flat` removes the frame and margin, for a badge that sits inside a button.
+- Accordion: `gx-accordion-media` leads each entry with a framed picture (`gx-accordion-art`,
+  sized by `--gx-accordion-art`) and a `gx-accordion-title` that keeps its case and stacks a chip
+  or stat under the name; the body lines up under the title. For order queues, contacts and
+  bestiaries.
 - Stats: `gx-stat`, an icon and a number for when a sentence would say less (HP, price, days
   left), with icon tones `gx-stat-{hp,mp,xp,gold,good,bad}`, `gx-stat-muted`, a framed
   `gx-stat-chip`, and `gx-stats` for a wrapping row.

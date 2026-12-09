@@ -73,11 +73,16 @@ export const DEFAULTS = {
   trophy: 'pop', award: 'ring', clock: 'tick', reload: 'spin', bolt: 'blink', sparkle: 'pop', hourglass: 'spin-slow',
   'arrow-right': 'nudge-right', 'arrow-left': 'nudge-left', 'arrow-down': 'nudge-down', 'arrow-up': 'nudge-up',
   upload: 'nudge-up', download: 'nudge-down', image: 'float', trash: 'shake', edit: 'wiggle', link: 'pulse',
-  share: 'pulse', eye: 'squint', logout: 'nudge-right', cart: 'nudge-right', pin: 'float', flag: 'wiggle',
+  share: 'pulse', eye: 'squint', logout: 'nudge-right', exit: 'nudge-right', cart: 'nudge-right', pin: 'float', flag: 'wiggle',
   camera: 'blink', globe: 'flip', cloud: 'float', sun: 'spin-slow', moon: 'wiggle', music: 'wiggle',
   'milk-tea': 'wiggle', 'dim-sum': 'float', tram: 'drive', minibus: 'drive', pointer: 'nudge-up', chalk: 'wiggle', 'pointer-stick': 'tick', ferry: 'float', 'junk-boat': 'float',
   bauhinia: 'spin-slow', mahjong: 'flip', 'lai-see': 'wiggle', 'signal-1': 'blink', 'signal-3': 'blink',
   'signal-8': 'blink', lantern: 'ring', mooncake: 'pulse', 'lion-rock': 'float',
+  'neon-sign': 'blink', 'grid-waffle': 'bob', 'stinky-tofu': 'float', 'siu-mai': 'bob',
+  xiaolongbao: 'pulse', 'char-siu-bao': 'pulse', 'har-gow': 'wiggle', 'tofu-pudding': 'bob', chestnut: 'bob',
+  egg: 'bob', shrimp: 'wiggle', tofu: 'bob', noodles: 'wiggle', flour: 'bob', soybean: 'bob',
+  'street-soup': 'bob', 'bowl-pudding': 'bob', 'herbal-jelly': 'bob',
+  'price-tag': 'swing', queue: 'nudge-right', handshake: 'wiggle', 'cash-register': 'bob', 'fortune-sticks': 'wiggle',
 };
 
 export const FALLBACK = 'bob';

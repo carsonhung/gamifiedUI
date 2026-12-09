@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `stat(icon, value, label, { tone?, iconSize? })` and `statChip(icons, label, opts)`: build a
+  `gx-stat` or framed `gx-stat-chip` with the sentence as its `aria-label` and `title`.
 - `dayCycle(el, { day, part, weather?, label? })` and `DAY_PART_ANGLES`: set a `gx-daycycle` so
   its wheel always turns forward, a full turn per day, with `clear`, `cloudy`, `rain` or `storm`
   weather (adding the clouds part when needed).

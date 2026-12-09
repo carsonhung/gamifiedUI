@@ -13,7 +13,7 @@ export default [
   {
     id: 'navigation', group: 'interface', en: 'Navigation and arrows', hant: '導覽與箭頭', hans: '导航与箭头',
     icons: [
-      'pointer', 'menu', 'home', 'search', 'zoom-in', 'zoom-out', 'link', 'pin', 'logout', 'chevron-right', 'chevron-left',
+      'pointer', 'menu', 'home', 'search', 'zoom-in', 'zoom-out', 'link', 'pin', 'logout', 'exit', 'chevron-right', 'chevron-left',
       'chevron-down', 'chevron-up', 'arrow-right', 'arrow-left', 'arrow-down', 'arrow-up',
     ],
   },
@@ -74,7 +74,7 @@ export default [
   },
   {
     id: 'shopping', group: 'game', en: 'Shopping and money', hant: '購物與金錢', hans: '购物与金钱',
-    icons: ['cart', 'basket', 'shop', 'money', 'money-bag', 'pouch', 'coin', 'coin-spin', 'credit-card'],
+    icons: ['cart', 'basket', 'shop', 'neon-sign', 'money', 'money-bag', 'pouch', 'coin', 'coin-spin', 'credit-card', 'price-tag', 'cash-register'],
   },
 
   {
@@ -96,7 +96,7 @@ export default [
 
   {
     id: 'people', group: 'life', en: 'People', hant: '人物', hans: '人物',
-    icons: ['male', 'female', 'crowd', 'boy', 'girl', 'student', 'teacher', 'doctor', 'nurse', 'chef', 'blacksmith', 'police', 'soldier', 'pirate', 'king', 'queen', 'prince', 'princess'],
+    icons: ['male', 'female', 'crowd', 'queue', 'handshake', 'boy', 'girl', 'student', 'teacher', 'doctor', 'nurse', 'chef', 'blacksmith', 'police', 'soldier', 'pirate', 'king', 'queen', 'prince', 'princess'],
   },
   {
     id: 'living', group: 'life', en: 'Home', hant: '家居', hans: '家居',
@@ -104,7 +104,7 @@ export default [
   },
   {
     id: 'food', group: 'life', en: 'Food and drink', hant: '飲食', hans: '饮食',
-    icons: ['bread', 'sandwich', 'food', 'meat', 'vegetable', 'bowl', 'drink', 'coffee', 'tea', 'alcohol', 'bottle', 'mug', 'cup', 'glass'],
+    icons: ['bread', 'sandwich', 'food', 'meat', 'vegetable', 'egg', 'shrimp', 'tofu', 'noodles', 'flour', 'soybean', 'bowl', 'drink', 'coffee', 'tea', 'alcohol', 'bottle', 'mug', 'cup', 'glass'],
   },
   {
     id: 'taste', group: 'life', en: 'Tastes and textures', hant: '味道與口感', hans: '味道与口感',

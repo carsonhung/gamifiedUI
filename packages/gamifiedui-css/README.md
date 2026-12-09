@@ -50,7 +50,7 @@ Any other value can be set inline: `style="--gx-sprite-frames: 24"`. For Chinese
 | `gx-btn` | `<button>` | `gx-btn-{primary,danger,success,warning,ghost}`, `gx-btn-{sm,lg}`, `aria-pressed="true"`, `gx-btn-tint` + `--gx-btn-tint`, `gx-btn-tile` (`gx-btn-art`, `gx-btn-label`, `gx-btn-meta`), `gx-btn-tile-stacked` |
 | `gx-panel` | any block | `gx-panel-title`, `gx-panel-flat` |
 | `gx-bar` | `role="meter"` + `style="--gx-value: 0.6"` | `gx-bar-{hp,mp,xp}`, `gx-bar-smooth`, `gx-bar-critical` |
-| `gx-badge` | `<span>` | `gx-badge-{primary,danger,success}` |
+| `gx-badge` | `<span>` | `gx-badge-{primary,danger,success}`, `gx-badge-flat` inside a button |
 | `gx-dialog` | `<dialog>` opened with `showModal()` | `gx-dialog-{scene,text,actions}` |
 | `gx-textbox` | dialogue box | `gx-textbox-{speaker,text,next,choices}` |
 | `gx-alert` | block, `role="alert"` only if urgent | `gx-alert-{info,success,warning,danger}`, parts `-icon`, `-title`, `-body` |
@@ -71,13 +71,13 @@ Any other value can be set inline: `style="--gx-sprite-frames: 24"`. For Chinese
 | `gx-video` | `gx-frame gx-video` > `gx-video-screen` > `<video controls>` with `<track kind="captions">` | `gx-video-play` start overlay (a real `<button>`) |
 | `gx-menu` / `gx-menu-item` | `<ul>` of `<button>`s or links; blinking ▶ cursor on hover, focus and `aria-current` | `gx-menu-hint` |
 | `gx-dropdown` | `<details>` > `<summary>` + `gx-dropdown-panel` | `gx-dropdown-end` |
-| `gx-accordion` | `<details>` (share a `name` for one-open-at-a-time) | `gx-accordion-meta`, `gx-accordion-body` |
+| `gx-accordion` | `<details>` (share a `name` for one-open-at-a-time) | `gx-accordion-meta`, `gx-accordion-body`; `gx-accordion-media` with `gx-accordion-art` and `gx-accordion-title` leads with a picture |
 | `gx-slider` | `<input type="range">`; script sets `--gx-value` (0..1) for the WebKit fill | `gx-slider-{hp,mp,xp}` |
 | `gx-table` | `<table>` in `gx-table-wrap`; `tr[aria-current]` highlights a row | `gx-table-num`, `gx-rank` + `gx-rank-{1,2,3}` |
 | `gx-pagination` / `gx-page` | `<ul>` of buttons or links, `aria-current="page"` | `gx-breadcrumb` (`<nav><ol>`) |
 | `gx-drawer` | `<dialog>` opened with `showModal()` | `gx-drawer-start` |
 | `gx-stepper` / `gx-step` | `<ol>`; `data-state="cleared\|current\|locked"` | `gx-step-node` |
-| `gx-chip` | `<span>`, or `<button aria-pressed>` for a filter | tones as buttons |
+| `gx-chip` | `<span>`, or `<button aria-pressed>` for a filter | tones as buttons, `gx-chip-flat` for a fact that cannot be pressed |
 | `gx-stat` | icon + number, words in `aria-label` and `title`; `gx-stats` is a wrapping row | `gx-stat-{hp,mp,xp,gold,good,bad,muted}`, `gx-stat-chip` |
 | `gx-picker` / `gx-pick` | `role="group"` of `<button aria-pressed>` tiles: `gx-pick-art`, a short `gx-pick-label`, an optional corner `gx-pick-badge`; `disabled` for tiles that cannot be picked | `gx-picker-lg`, `--gx-pick-size` |
 | `gx-versus` | two `gx-versus-side` numbers around a `gx-versus-track` (`role="meter"`); the middle tick is a tie; `data-lead` marks the leader | `--gx-versus` (0..1, our share), `--gx-versus-us`, `--gx-versus-them` |
