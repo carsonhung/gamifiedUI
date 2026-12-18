@@ -15,7 +15,7 @@ Turn everyday components into game parts:
 - HP / MP / XP bars that drain in steps
 - dialogue boxes, quest logs and loot cards
 - sprite animation and isometric scenes
-- 350 pixel icons, each with a stoppable animated version
+- 384 pixel icons, each with a stoppable animated version
 - optional chiptune sound effects, generated live with no audio files
 
 The core is CSS only, so it works with Vue, React, Svelte or plain HTML.
@@ -70,25 +70,26 @@ out: it styles `gx-` classes only, apart from setting gamifiedUI's own variables
 
 ### Components
 
-There are 35 component families, all prefixed `gx-`:
+Every class is prefixed `gx-`:
 
 - **Controls:** buttons, chips, forms, sliders, uploads, date pickers and calendars.
 - **Containers:** panels, dialogs, drawers, tabs, accordions, menus, tables, pagination and steppers.
+- **Shop and signs:** prices, shop items, neon signs and pull quotes.
 - **Game parts:** HP / MP / XP bars, skill slots with cooldowns, item and loot cards, card grids and inventory trays, quest logs, rewards, ratings, timers and counters.
 - **Feedback:** toasts, alerts, tooltips, badges, spinners, skeletons, floating damage text and particle bursts.
-- **Scenes:** sprite-sheet animation and isometric scenes.
+- **Scenes:** sprite-sheet animation, isometric scenes, a world map and a desktop shell.
 
 Each family is documented in the [gamifiedui-css README](packages/gamifiedui-css/README.md).
 
 ### Icons
 
-There are **350 pixel icons** on a 16×16 grid, sorted into 24 categories. Each icon ships as:
+There are **384 pixel icons** on a 16×16 grid, sorted into 30 categories. Each icon ships as:
 
 - a Tailwind utility (`gx-i-heart`)
 - a plain CDN class
 - a standalone SVG (`svg/heart.svg`)
 
-The categories are interface, media, files, stationery, communication, devices, shopping, equipment, stats, awards, creatures, classes and magic, flags, sports, food, home, clothing, people, places, transport, school, weather, nature, and emoji / Hong Kong.
+The categories sit in five groups: interface, game, world, life and culture.
 
 Some highlights:
 
@@ -96,7 +97,7 @@ Some highlights:
 - **Everyday life:** shops, a bank, a hospital and a post office, plus buses, trains, boats, weather, clothing and sports.
 - **Files:** PDF, PPT, DOC and HTML badges, folders and contracts.
 - **Flags:** Hong Kong, China, Japan, Korea, the US and the UK.
-- **Hong Kong:** 22 local icons, including the MTR, the tram, the Star Ferry, red minibuses and HKU's Main Building.
+- **Hong Kong:** 34 local icons, including the MTR, the tram, the Star Ferry, red minibuses and HKU's Main Building.
 
 Every icon also has an animated version, `gx-ia-*`:
 
@@ -118,7 +119,7 @@ The machine-readable lists are `icons.json` and `categories.json`, with English,
 
 ### Sound effects (optional)
 
-`gamifiedui-sfx` is a separate package. It generates 22 chiptune sounds live with Web Audio, such as click, coin, hit, heal and levelUp, so it ships no audio files. Nothing plays until you ask it to.
+`gamifiedui-sfx` is a separate package. It generates 27 chiptune sounds live with Web Audio, such as click, coin, hit, heal and levelUp, so it ships no audio files. Nothing plays until you ask it to.
 
 ```ts
 import { createSfx } from 'gamifiedui-sfx';
@@ -140,15 +141,15 @@ See the [gamifiedui-sfx README](packages/gamifiedui-sfx/README.md) for the sound
 - **Game feel without jank.** Only `translate`, `scale`, `rotate` and `opacity` animate, in pixel-snapped `steps()`.
 - **Reduced motion built in.** `prefers-reduced-motion` or `data-gx-motion="reduce"` stops every animation.
 - **Themeable.** Everything comes from tokens. Themes are set with `data-gx-theme`: `arcade` (default), `vintage` (classic Windows PC game desktop), and `glass` (modern XR-style spatial glass).
-- **Accessible.** Components keep visible focus, meters use ARIA, and decorative icons are hidden from screen readers.
+- **Accessible.** Components keep visible focus, meters use ARIA, and decorative icons are hidden from screen readers. Frames, bars, icons and selected states are redrawn in system colours for Windows High Contrast.
 
 ## Packages
 
 | Package | Version | Contents |
 |---|---|---|
-| [`gamifiedui-css`](packages/gamifiedui-css) | 0.3.0 | Tokens, themes, components, particles, sprite and iso utilities, CDN build |
-| [`gamifiedui-icons`](packages/gamifiedui-icons) | 0.2.0 | 350 pixel icons in 24 categories, animated versions, SVGs, JSON metadata |
-| [`gamifiedui-utils`](packages/gamifiedui-utils) | 0.3.0 | Optional JavaScript helpers |
+| [`gamifiedui-css`](packages/gamifiedui-css) | 0.4.0 | Tokens, themes, components, particles, sprite and iso utilities, CDN build |
+| [`gamifiedui-icons`](packages/gamifiedui-icons) | 0.2.0 | 384 pixel icons in 30 categories, animated versions, SVGs, JSON metadata |
+| [`gamifiedui-utils`](packages/gamifiedui-utils) | 0.4.0 | Optional JavaScript helpers |
 | [`gamifiedui-sfx`](packages/gamifiedui-sfx) | 0.3.0 | Optional chiptune sound effects made with Web Audio, no audio files |
 | `gamifiedui-vue`, `gamifiedui-react` | Planned | Component wrappers |
 
@@ -156,7 +157,7 @@ See the [gamifiedui-sfx README](packages/gamifiedui-sfx/README.md) for the sound
 
 ```bash
 npm install
-npm test               # Tailwind compile, CSS rule checks, and freshness checks for icons, CDN CSS, utils and sfx dist
+npm test               # Tailwind compile, CSS and docs checks, utils unit tests, and freshness checks for every dist
 npm run build:packages # rebuild icons, CDN CSS, utils and sfx dist (commit the results)
 npm run demo           # playground at http://localhost:5173
 npm run build          # packages, then the demo

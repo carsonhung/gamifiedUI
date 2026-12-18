@@ -50,13 +50,13 @@ Any other value can be set inline: `style="--gx-sprite-frames: 24"`. For Chinese
 | `gx-btn` | `<button>` | `gx-btn-{primary,danger,success,warning,ghost}`, `gx-btn-{sm,lg}`, `aria-pressed="true"`, `gx-btn-tint` + `--gx-btn-tint`, `gx-btn-tile` (`gx-btn-art`, `gx-btn-label`, `gx-btn-meta`), `gx-btn-tile-stacked` |
 | `gx-panel` | any block | `gx-panel-title`, `gx-panel-flat` |
 | `gx-bar` | `role="meter"` + `style="--gx-value: 0.6"` | `gx-bar-{hp,mp,xp}`, `gx-bar-smooth`, `gx-bar-critical` |
-| `gx-badge` | `<span>` | `gx-badge-{primary,danger,success}`, `gx-badge-flat` inside a button |
+| `gx-badge` | `<span>` | `gx-badge-{primary,danger,success,warning,gold,ghost}`, `gx-badge-flat` inside a button |
 | `gx-dialog` | `<dialog>` opened with `showModal()` | `gx-dialog-{scene,text,actions}` |
 | `gx-textbox` | dialogue box | `gx-textbox-{speaker,text,next,choices}` |
 | `gx-alert` | block, `role="alert"` only if urgent | `gx-alert-{info,success,warning,danger}`, parts `-icon`, `-title`, `-body` |
 | `gx-toast` | inside one `gx-toast-stack` region; `role="status"` / `"alert"` | same tones + `gx-toast-achievement`, parts `-icon`, `-title`, `-body`, `-close`; `data-leaving` plays the exit |
 | `gx-spinner` | inside `role="status"` with text | `gx-spinner-lg` |
-| `gx-tooltip` | wrapper; content `role="tooltip"` linked by `aria-describedby` | `gx-tooltip-bottom` |
+| `gx-tooltip` | wrapper; content `role="tooltip"` linked by `aria-describedby` | `gx-tooltip-bottom`, `gx-tooltip-end` |
 | `gx-tabs` / `gx-tab` | `role="tablist"` / `role="tab"` + `aria-selected` | panel: `gx-panel gx-tab-panel` |
 | `gx-field`, `gx-input` | `<input>`, `<textarea>`, `<select>` | `gx-field-{label,hint,error}`, `aria-invalid="true"` |
 | `gx-checkbox`, `gx-radio`, `gx-switch` | native inputs (`role="switch"` for the switch) in `label.gx-choice` | |
@@ -104,6 +104,16 @@ Any other value can be set inline: `style="--gx-sprite-frames: 24"`. For Chinese
 | `gx-timepicker` | `.gx-input` + `gx-timepicker-toggle` + `[popover].gx-timepicker-panel` holding a `gx-time` | single time or a range (overnight allowed); same anchoring as `gx-datepicker` |
 | `gx-dropzone` | `<label>` wrapping `<input type="file">` (click and keyboard work without JS) | `gx-dropzone-{title,hint}`, `data-dragging`, `data-invalid` |
 | `gx-file-list` / `gx-file` | `<ul>` of uploads | `gx-file-{name,size,remove,status}`, `gx-bar gx-file-progress`, `data-state="uploading\|done\|error"` |
+| `gx-currency` | icon + amount | `gx-currency-gem` |
+| `gx-shop-item` | `<article class="gx-card gx-shop-item">` with a `gx-shop-price` row holding the price and a buy button; print the state as text too | `data-state="owned\|locked\|short"` |
+| `gx-hint` | one-line control hint over a scene | `data-hidden` fades it out |
+| `gx-credit` | small credit chip | `gx-credit-end` pins it to the parent's bottom corner |
+| `gx-statusbar` | status line along the bottom of a window or panel; `role="status"` if it changes | `gx-statusbar-end` |
+| `gx-neon` | `<span>` neon sign | `--gx-neon` (its colour), `gx-neon-flicker` |
+| `gx-quote` | `<figure>` with a `<blockquote>` and `<figcaption class="gx-quote-by">`; Chinese and Japanese pages get 「」 | |
+| `gx-desktop` | desktop shell: `gx-desktop-icons` of `gx-desktop-icon` (`-tile`, `-label`), a `gx-taskbar` and a `gx-start-menu` | `gx-desktop-icon-round`, `gx-taskbar-{start,items,item,tray}`, `gx-start-menu-{header,grid,item,footer}` |
+| `gx-window` | `<section>` with `gx-window-titlebar` (`gx-window-title`, `gx-window-control`) and `gx-window-body` | `gx-window-close` |
+| `gx-map` | `gx-map-viewport` around your own `<svg>`; `gx-map-controls` zoom it through `mapZoom()` in `gamifiedui-utils` | place: `data-state="current\|visited\|unexplored\|locked"`; parts are listed in `map.css` |
 | `gx-icon` | `<span aria-hidden="true">` + an icon class from `gamifiedui-icons` | `gx-icon-{sm,lg,xl}` (16/48/64px; default 32), tones, `gx-icon-shadow`, `gx-icon-tile` |
 
 ## Particles
@@ -174,6 +184,13 @@ defaulting to the square pixel look: `--gx-radius`, `--gx-radius-control`, `--gx
 `--gx-bevel`, `--gx-sheen`, `--gx-bar-height`, `--gx-bar-texture` and `--gx-bar-easing`.
 `--gx-px` stays the sizing grid, so thinner lines never shrink icons or spacing. Every animation stops under
 `prefers-reduced-motion: reduce` or inside `data-gx-motion="reduce"` (for an in-app setting).
+
+## High contrast
+
+Windows High Contrast (`forced-colors: active`) removes shadows and repaints backgrounds, so the
+package redraws its frames, bar fills, switches and selected states with system colours. Nothing
+to turn on. Icons from `gamifiedui-icons` follow the text colour; if you put one on a system-colour
+background of your own, set `--gx-icon-forced` there, for example `--gx-icon-forced: HighlightText`.
 
 ## Chinese, Japanese and Korean
 

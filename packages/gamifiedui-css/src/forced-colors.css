@@ -1,0 +1,230 @@
+/* Forced colours (Windows High Contrast). The browser drops every box-shadow and repaints
+   backgrounds, which is how gamifiedUI draws frames, fills and selected states, so each is
+   redrawn here with system colours.
+   - Frames become outlines: they take no space, like the shadows they stand in for. :where()
+     keeps them at zero specificity so each component's :focus-visible outline still wins.
+   - Icons read --gx-icon-forced (see gamifiedui-icons), set here to match what they sit on.
+   - Scenes whose colours are the content (sky, map, gauges) opt out with forced-color-adjust.
+   Must be imported after the components: several rules win by order alone. */
+@layer components {
+  @media (forced-colors: active) {
+    :where(
+        .gx-accordion,
+        .gx-accordion-art,
+        .gx-alert,
+        .gx-avatar,
+        .gx-badge:not(.gx-badge-flat),
+        .gx-bar,
+        .gx-btn,
+        .gx-calendar,
+        .gx-card,
+        .gx-chip,
+        .gx-counter,
+        .gx-datepicker-toggle,
+        .gx-daycycle,
+        .gx-desktop-icon-tile,
+        .gx-dialog,
+        .gx-drawer,
+        .gx-dropdown-panel,
+        .gx-file,
+        .gx-flip-face,
+        .gx-frame,
+        .gx-gauge,
+        .gx-hint,
+        .gx-icon-tile,
+        .gx-input,
+        .gx-inventory,
+        .gx-kbd,
+        .gx-lane,
+        .gx-map-control,
+        .gx-map-viewport,
+        .gx-page,
+        .gx-panel,
+        .gx-pick,
+        .gx-pick-badge,
+        .gx-quantity-btn,
+        .gx-quantity-value,
+        .gx-quest,
+        .gx-rank,
+        .gx-reward-item,
+        .gx-skill,
+        .gx-slot,
+        .gx-start-menu,
+        .gx-stat-chip,
+        .gx-statusbar,
+        .gx-step-node,
+        .gx-switch,
+        .gx-tab,
+        .gx-taskbar,
+        .gx-textbox,
+        .gx-textbox-settings,
+        .gx-time,
+        .gx-timepicker-toggle,
+        .gx-timer,
+        .gx-toast,
+        .gx-tooltip-content,
+        .gx-versus-track,
+        .gx-window
+      ) {
+      outline: max(1px, calc(var(--gx-line, var(--gx-px)) / 2)) solid CanvasText;
+    }
+
+    :where(.gx-skeleton, .gx-dropzone, .gx-input[aria-invalid="true"], .gx-day[data-range="middle"], .gx-day[data-range="preview"], .gx-time-option[data-range="middle"], .gx-time-option[data-range="preview"]) {
+      outline: max(1px, calc(var(--gx-line, var(--gx-px)) / 2)) dashed CanvasText;
+      outline-offset: calc(-1 * max(1px, calc(var(--gx-line, var(--gx-px)) / 2)));
+    }
+
+    :where(.gx-day[aria-current="date"], .gx-table tr[aria-current]:not([aria-current="false"])) {
+      outline: max(1px, calc(var(--gx-line, var(--gx-px)) / 2)) solid CanvasText;
+      outline-offset: calc(-1 * max(1px, calc(var(--gx-line, var(--gx-px)) / 2)));
+    }
+
+    button:where([class*="gx-"]) {
+      --gx-icon-forced: ButtonText;
+    }
+
+    :is([class*="gx-"]):is(:disabled, [aria-disabled="true"]) {
+      --gx-icon-forced: GrayText;
+    }
+
+    /* Picked, pressed and current parts. The adjust is off so the text keeps its colour pair
+       instead of sitting on the browser's Canvas-coloured backplate. */
+    :is(.gx-btn, .gx-chip, .gx-slot, .gx-pick, .gx-textbox-quick-btn)[aria-pressed="true"],
+    button.gx-card[aria-pressed="true"],
+    .gx-pick[aria-checked="true"],
+    .gx-slot[aria-selected="true"],
+    .gx-dpad > .gx-btn[data-lit],
+    .gx-textbox-quick-btn[aria-expanded="true"],
+    .gx-tab[aria-selected="true"],
+    .gx-page[aria-current="page"],
+    .gx-taskbar-item[aria-current="page"],
+    .gx-start-menu-item[aria-current="true"],
+    .gx-day[aria-pressed="true"]:not([data-range="middle"]),
+    .gx-time-option[aria-selected="true"] {
+      --gx-icon-forced: HighlightText;
+
+      forced-color-adjust: none;
+      color: HighlightText;
+      background: Highlight;
+    }
+
+    .gx-day[data-event]::after,
+    .gx-day[data-claimed]::before {
+      background: CanvasText;
+    }
+
+    .gx-day[aria-pressed="true"]:not([data-range="middle"])::after {
+      background: HighlightText;
+    }
+
+    .gx-quantity-btn:empty::before,
+    .gx-quantity-btn:empty:not([data-step^="-"])::after {
+      background: var(--gx-icon-forced, ButtonText);
+    }
+
+    .gx-step + .gx-step::before {
+      background: CanvasText;
+    }
+
+    .gx-bar::before {
+      background: Highlight;
+    }
+
+    .gx-bar::after {
+      content: none;
+    }
+
+    .gx-timer::after {
+      background: CanvasText;
+    }
+
+    .gx-rating::before {
+      background: GrayText;
+    }
+
+    .gx-rating::after {
+      background: Highlight;
+    }
+
+    .gx-objective::before {
+      outline: 1px solid CanvasText;
+    }
+
+    .gx-divider,
+    .gx-divider-text::before,
+    .gx-divider-text::after {
+      background: CanvasText;
+    }
+
+    /* The ring is all box-shadow, so draw one with a gap that shows it turning. */
+    .gx-spinner::before {
+      box-sizing: border-box;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: var(--gx-px) solid CanvasText;
+      border-top-color: Canvas;
+    }
+
+    /* Native marks already follow the system colours. */
+    .gx-checkbox,
+    .gx-radio {
+      appearance: auto;
+    }
+
+    .gx-checkbox:is(:checked, :indeterminate)::before,
+    .gx-radio:checked::before {
+      content: none;
+    }
+
+    .gx-switch::before {
+      background: ButtonText;
+    }
+
+    .gx-switch:checked {
+      background: Highlight;
+    }
+
+    .gx-switch:checked::before {
+      background: HighlightText;
+    }
+
+    .gx-slider::-webkit-slider-runnable-track {
+      outline: 1px solid CanvasText;
+      background: linear-gradient(to right, Highlight 0 calc(clamp(0, var(--gx-value, 0.5), 1) * 100%), Canvas 0);
+    }
+
+    .gx-slider::-webkit-slider-thumb {
+      background: ButtonText;
+    }
+
+    .gx-slider::-moz-range-track {
+      outline: 1px solid CanvasText;
+    }
+
+    .gx-slider::-moz-range-progress {
+      background: Highlight;
+    }
+
+    .gx-slider::-moz-range-thumb {
+      background: ButtonText;
+    }
+
+    .gx-daycycle,
+    .gx-gauge,
+    .gx-lane,
+    .gx-map-viewport > svg {
+      --gx-icon-forced: currentColor;
+
+      forced-color-adjust: none;
+    }
+
+    /* Opting out does not undo the system text colour it inherits. */
+    .gx-gauge,
+    .gx-lane,
+    .gx-map-viewport > svg {
+      color: var(--color-gx-on-surface);
+    }
+  }
+}

@@ -11,7 +11,7 @@ const CATEGORIES: Category[] = [
   { label: 'catStart', pages: ['overview', 'start', 'themes'] },
   { label: 'catInputs', pages: ['buttons', 'form', 'time', 'upload'] },
   { label: 'catNavigation', pages: ['menu', 'log'] },
-  { label: 'catHud', pages: ['party', 'bag', 'hud', 'board'] },
+  { label: 'catHud', pages: ['party', 'bag', 'hud', 'shop', 'board'] },
   { label: 'catFeedback', pages: ['feedback', 'info', 'fx', 'sfx'] },
   { label: 'catStory', pages: ['dialogue'] },
   { label: 'catMedia', pages: ['sprite', 'media'] },

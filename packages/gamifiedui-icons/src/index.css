@@ -9284,3 +9284,9 @@
     mask-position: -4em 0;
   }
 }
+
+@media (forced-colors: active) {
+  :is([class*="gx-i-"], [class*="gx-ia-"]) {
+    background-color: var(--gx-icon-forced, CanvasText);
+  }
+}

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Icons stay visible under `forced-colors: active` (Windows High Contrast), where they used to turn
+  into blank squares. They take the text colour; set `--gx-icon-forced` on a parent to change it.
 - A hanging `price-tag`, a receding `queue` of three heads, a `handshake`, and a `cash-register`
   with the drawer open. `fortune-sticks` is a 籤筒 with one stick out, in the Hong Kong set.
 - Three more Hong Kong snacks: `street-soup` (碗仔翅), `bowl-pudding` (砵仔糕) and `herbal-jelly` (龜苓膏).

@@ -82,6 +82,8 @@ export function toast(options: ToastOptions): ToastHandle {
   element.append(close);
 
   let timer: number | undefined;
+  let isHovered = false;
+  let isFocused = false;
   const dismiss = (): void => {
     window.clearTimeout(timer);
     if (element.dataset.leaving !== undefined) return;
@@ -94,16 +96,26 @@ export function toast(options: ToastOptions): ToastHandle {
       if (e.animationName === 'gx-toast-out') element.remove();
     });
   };
+  // Hover and focus overlap (click the toast, then move away), so wait until both have left, and
+  // never leave an older timeout running behind the new one.
   const schedule = (): void => {
-    if (duration > 0) timer = window.setTimeout(dismiss, duration);
+    window.clearTimeout(timer);
+    if (duration > 0 && !isHovered && !isFocused) timer = window.setTimeout(dismiss, duration);
   };
-  const pause = (): void => window.clearTimeout(timer);
 
   close.addEventListener('click', dismiss);
-  element.addEventListener('pointerenter', pause);
-  element.addEventListener('pointerleave', schedule);
-  element.addEventListener('focusin', pause);
-  element.addEventListener('focusout', schedule);
+  const hover = (isOver: boolean) => (): void => {
+    isHovered = isOver;
+    schedule();
+  };
+  const focus = (isIn: boolean) => (): void => {
+    isFocused = isIn;
+    schedule();
+  };
+  element.addEventListener('pointerenter', hover(true));
+  element.addEventListener('pointerleave', hover(false));
+  element.addEventListener('focusin', focus(true));
+  element.addEventListener('focusout', focus(false));
 
   stack.append(element);
   const limit = options.limit ?? 4;

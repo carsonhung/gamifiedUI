@@ -3330,3 +3330,9 @@
 [data-gx-motion="reduce"] :is([class*="gx-ia-"], [class*="gx-im-"]) {
   animation: none;
 }
+
+@media (forced-colors: active) {
+  :is([class*="gx-i-"], [class*="gx-ia-"]) {
+    background-color: var(--gx-icon-forced, CanvasText);
+  }
+}

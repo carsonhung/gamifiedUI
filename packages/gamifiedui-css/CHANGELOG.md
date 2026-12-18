@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- High contrast: under `forced-colors: active` (Windows High Contrast) frames become outlines, and
+  bars, sliders, ratings, switches, spinners, calendars and every pressed, selected or current part
+  are redrawn in system colours. Before, bars and frames disappeared.
+- Fix: `gx-neon-flicker` now stops inside `data-gx-motion="reduce"`, not only for the system setting.
+- Fix: `gx-map-glyph` text takes the theme's text colour instead of SVG's default black, which was
+  hard to read on dark markers.
+- The README documents the currency, shop, hint, credit, status bar, neon, quote, desktop, window
+  and map classes.
 - Chip: `gx-chip-flat` drops the pixel frame from a static chip that only states a fact, so
   the framed look is left to chips and buttons that can be pressed. Tones and `gx-rarity-*`
   tint a flat chip instead of filling it.

@@ -41,6 +41,10 @@
     }
   }
 
+  [data-gx-motion="reduce"] .gx-neon-flicker {
+    animation: none;
+  }
+
   .gx-quote {
     --gx-quote-mark: var(--color-gx-accent);
 
