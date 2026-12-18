@@ -124,6 +124,12 @@ const REDUCED_PLAIN =
   `@media (prefers-reduced-motion: reduce) {\n  ${MOVING} {\n    animation: none;\n  }\n}\n\n` +
   `[data-gx-motion="reduce"] ${MOVING} {\n  animation: none;\n}\n`;
 
+/* Forced colours (Windows High Contrast) repaint author backgrounds, which would blank every mask.
+   System colours are kept, so icons take one; --gx-icon-forced lets a parent match it to its surface.
+   Unlayered in both outputs, so it wins over the utilities by layer and over plain CSS by order. */
+const FORCED_COLORS =
+  '\n@media (forced-colors: active) {\n  :is([class*="gx-i-"], [class*="gx-ia-"]) {\n    background-color: var(--gx-icon-forced, CanvasText);\n  }\n}\n';
+
 const icons = [];
 for (const [set, list] of Object.entries(SETS)) {
   const byName = new Map(list.map((icon) => [icon.name, icon]));
@@ -162,7 +168,8 @@ outputs.set(
       .map((i) => `@utility gx-ia-${i.name} {\n${declarations(toDataUri(i.svg))}${presetDeclarations(i.motion)}${REDUCED_UTILITY}}\n`)
       .join('\n') +
     '\n' +
-    moving.map((i) => `@utility gx-ia-${i.name} {\n${animatedDeclarations(i)}${REDUCED_UTILITY}}\n\n${keyframes(i)}`).join('\n'),
+    moving.map((i) => `@utility gx-ia-${i.name} {\n${animatedDeclarations(i)}${REDUCED_UTILITY}}\n\n${keyframes(i)}`).join('\n') +
+    FORCED_COLORS,
 );
 outputs.set(
   'src/all.css',
@@ -183,7 +190,8 @@ outputs.set(
     '\n' +
     moving.map((i) => `.gx-ia-${i.name} {\n${animatedDeclarations(i)}}\n\n${keyframes(i)}`).join('\n') +
     '\n' +
-    REDUCED_PLAIN,
+    REDUCED_PLAIN +
+    FORCED_COLORS,
 );
 const SET_CATEGORY = { emoji: 'emoji', hk: 'hong-kong' };
 const groupIds = new Set(groups.map((g) => g.id));

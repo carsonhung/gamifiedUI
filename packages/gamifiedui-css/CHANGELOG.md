@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+- High contrast: under `forced-colors: active` (Windows High Contrast) frames become outlines, and
+  bars, sliders, ratings, switches, spinners, calendars and every pressed, selected or current part
+  are redrawn in system colours. Before, bars and frames disappeared.
+- Fix: `gx-neon-flicker` now stops inside `data-gx-motion="reduce"`, not only for the system setting.
+- Fix: `gx-map-glyph` text takes the theme's text colour instead of SVG's default black, which was
+  hard to read on dark markers.
+- The README documents the currency, shop, hint, credit, status bar, neon, quote, desktop, window
+  and map classes.
+- Chip: `gx-chip-flat` drops the pixel frame from a static chip that only states a fact, so
+  the framed look is left to chips and buttons that can be pressed. Tones and `gx-rarity-*`
+  tint a flat chip instead of filling it.
+- Badge: `gx-badge-flat` removes the frame and margin, for a badge that sits inside a button.
+- Accordion: `gx-accordion-media` leads each entry with a framed picture (`gx-accordion-art`,
+  sized by `--gx-accordion-art`) and a `gx-accordion-title` that keeps its case and stacks a chip
+  or stat under the name; the body lines up under the title. For order queues, contacts and
+  bestiaries.
+- Stats: `gx-stat`, an icon and a number for when a sentence would say less (HP, price, days
+  left), with icon tones `gx-stat-{hp,mp,xp,gold,good,bad}`, `gx-stat-muted`, a framed
+  `gx-stat-chip`, and `gx-stats` for a wrapping row.
+- Picker: `gx-picker` holds `gx-pick` tiles (`gx-pick-art`, `gx-pick-label`, `gx-pick-badge`)
+  to choose by picture instead of from a dropdown; `aria-pressed` raises the accent frame,
+  `disabled` greys a tile, `gx-picker-lg` and `--gx-pick-size` resize them.
+- Versus: `gx-versus`, a head-to-head bar whose `--gx-versus` share fills from the start in
+  `--gx-versus-us` and the rest in `--gx-versus-them`, with a tie tick in the middle and
+  `data-lead` on the leading side.
+
 - Day cycle: `gx-daycycle`, a framed window on the sky with a `gx-daycycle-wheel` that carries
   the sun and moon icons round behind a line of hills. `--gx-daycycle-turn` (degrees) turns the
   wheel in stepped motion, `data-part="morning|noon|afternoon|evening|night"` recolours the sky,

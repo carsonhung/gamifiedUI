@@ -13,7 +13,7 @@ export default [
   {
     id: 'navigation', group: 'interface', en: 'Navigation and arrows', hant: '導覽與箭頭', hans: '导航与箭头',
     icons: [
-      'pointer', 'menu', 'home', 'search', 'zoom-in', 'zoom-out', 'link', 'pin', 'logout', 'chevron-right', 'chevron-left',
+      'pointer', 'menu', 'home', 'search', 'zoom-in', 'zoom-out', 'link', 'pin', 'logout', 'exit', 'chevron-right', 'chevron-left',
       'chevron-down', 'chevron-up', 'arrow-right', 'arrow-left', 'arrow-down', 'arrow-up',
     ],
   },
@@ -21,7 +21,7 @@ export default [
     id: 'actions', group: 'interface', en: 'Actions', hant: '操作', hans: '操作',
     icons: [
       'check', 'close', 'plus', 'minus', 'create', 'edit', 'copy', 'share', 'trash', 'filter', 'reload', 'bookmark',
-      'flag', 'eye', 'gear', 'user', 'lock',
+      'flag', 'eye', 'gear', 'user', 'lock', 'layers',
     ],
   },
   {
@@ -37,7 +37,7 @@ export default [
   },
   {
     id: 'communication', group: 'interface', en: 'Communication', hant: '通訊', hans: '通讯',
-    icons: ['mail', 'chat', 'phone', 'globe', 'bell', 'bell-ring', 'typing'],
+    icons: ['mail', 'chat', 'phone', 'globe', 'bell', 'bell-ring', 'typing', 'whatsapp', 'facebook', 'threads', 'x-com'],
   },
   {
     id: 'files', group: 'interface', en: 'Files', hant: '檔案', hans: '文件',
@@ -74,7 +74,7 @@ export default [
   },
   {
     id: 'shopping', group: 'game', en: 'Shopping and money', hant: '購物與金錢', hans: '购物与金钱',
-    icons: ['cart', 'basket', 'shop', 'money', 'money-bag', 'pouch', 'coin', 'coin-spin', 'credit-card'],
+    icons: ['cart', 'basket', 'shop', 'neon-sign', 'money', 'money-bag', 'pouch', 'coin', 'coin-spin', 'credit-card', 'price-tag', 'cash-register'],
   },
 
   {
@@ -91,12 +91,12 @@ export default [
   },
   {
     id: 'nature', group: 'world', en: 'Nature and materials', hant: '自然與材料', hans: '自然与材料',
-    icons: ['smoke', 'water', 'sea', 'sand', 'mountain', 'solar-panel', 'plant', 'tree', 'flowers', 'herbs', 'wood', 'metal'],
+    icons: ['smoke', 'bubbles', 'water', 'sea', 'sand', 'mountain', 'solar-panel', 'plant', 'tree', 'flowers', 'herbs', 'wood', 'metal'],
   },
 
   {
     id: 'people', group: 'life', en: 'People', hant: '人物', hans: '人物',
-    icons: ['male', 'female', 'boy', 'girl', 'student', 'teacher', 'doctor', 'nurse', 'chef', 'blacksmith', 'police', 'soldier', 'pirate', 'king', 'queen', 'prince', 'princess'],
+    icons: ['male', 'female', 'crowd', 'queue', 'handshake', 'boy', 'girl', 'student', 'teacher', 'doctor', 'nurse', 'chef', 'blacksmith', 'police', 'soldier', 'pirate', 'king', 'queen', 'prince', 'princess'],
   },
   {
     id: 'living', group: 'life', en: 'Home', hant: '家居', hans: '家居',
@@ -104,7 +104,11 @@ export default [
   },
   {
     id: 'food', group: 'life', en: 'Food and drink', hant: '飲食', hans: '饮食',
-    icons: ['bread', 'sandwich', 'food', 'meat', 'vegetable', 'bowl', 'drink', 'coffee', 'tea', 'alcohol', 'bottle', 'mug', 'cup', 'glass'],
+    icons: ['bread', 'sandwich', 'food', 'meat', 'vegetable', 'egg', 'shrimp', 'tofu', 'noodles', 'flour', 'soybean', 'bowl', 'drink', 'coffee', 'tea', 'alcohol', 'bottle', 'mug', 'cup', 'glass'],
+  },
+  {
+    id: 'taste', group: 'life', en: 'Tastes and textures', hant: '味道與口感', hans: '味道与口感',
+    icons: ['fluffy', 'crunchy', 'aroma', 'bouncy', 'rich', 'silky', 'wok', 'candy', 'chili', 'homemade'],
   },
   {
     id: 'clothing', group: 'life', en: 'Clothing', hant: '服飾', hans: '服饰',

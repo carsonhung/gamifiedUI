@@ -1,4 +1,6 @@
 /* Tags and filter chips. Static: <span class="gx-chip">. Toggle: <button class="gx-chip" aria-pressed>.
+   gx-chip-flat drops the frame for a chip that only states a fact (a cost, a count), so that in a
+   busy screen the framed look is left to what can be pressed. A tone tints it instead of filling it.
    Divider: <hr class="gx-divider">, or <div class="gx-divider-text" role="separator">Or</div>. */
 @layer components {
   .gx-chip {
@@ -63,6 +65,31 @@
   .gx-chip-danger {
     --gx-chip-bg: var(--color-gx-danger);
     --gx-chip-fg: var(--color-gx-on-danger);
+  }
+
+  .gx-chip-flat {
+    --gx-chip-tint: var(--gx-rarity, var(--color-gx-on-surface));
+
+    margin: 0;
+    color: var(--color-gx-on-surface);
+    background: color-mix(in oklab, var(--gx-chip-tint) 12%, transparent);
+    box-shadow: inset 0 0 0 max(1px, calc(var(--gx-px) / 2)) color-mix(in oklab, var(--gx-chip-tint) 40%, transparent);
+  }
+
+  .gx-chip-flat.gx-chip-primary {
+    --gx-chip-tint: var(--color-gx-primary);
+  }
+
+  .gx-chip-flat.gx-chip-success {
+    --gx-chip-tint: var(--color-gx-success);
+  }
+
+  .gx-chip-flat.gx-chip-warning {
+    --gx-chip-tint: var(--color-gx-warning);
+  }
+
+  .gx-chip-flat.gx-chip-danger {
+    --gx-chip-tint: var(--color-gx-danger);
   }
 
   .gx-divider {

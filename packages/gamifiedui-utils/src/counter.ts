@@ -8,8 +8,15 @@ export interface RollOptions {
   format?: (value: number) => string;
 }
 
-/** Rolls the number in el up or down to `to`, then pops the surrounding .gx-counter. */
+/** The roll each element is in, so a new one can end it instead of fighting over the text. */
+const rolling = new WeakMap<HTMLElement, () => void>();
+
+/**
+ * Rolls the number in el up or down to `to`, then pops the surrounding .gx-counter. Rolling again
+ * mid-roll carries on from the number on screen; the earlier promise resolves at that point.
+ */
 export function rollNumber(el: HTMLElement, to: number, options: RollOptions = {}): Promise<void> {
+  rolling.get(el)?.();
   const from = options.from ?? Number(el.textContent?.replace(/[^\d.-]/g, '') || 0);
   const steps = options.steps ?? 12;
   const duration = options.duration ?? 600;
@@ -18,6 +25,7 @@ export function rollNumber(el: HTMLElement, to: number, options: RollOptions = {
 
   return new Promise((resolve) => {
     const finish = (): void => {
+      rolling.delete(el);
       el.textContent = format(to);
       if (counter) replay(counter, 'data-bump');
       resolve();
@@ -34,5 +42,10 @@ export function rollNumber(el: HTMLElement, to: number, options: RollOptions = {
       window.clearInterval(timer);
       finish();
     }, duration / steps);
+    rolling.set(el, () => {
+      window.clearInterval(timer);
+      rolling.delete(el);
+      resolve();
+    });
   });
 }

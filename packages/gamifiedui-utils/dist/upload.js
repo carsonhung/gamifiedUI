@@ -17,9 +17,10 @@ export function matchesAccept(file, accept) {
         return true;
     const name = file.name.toLowerCase();
     const type = file.type.toLowerCase();
-    return rules.some((rule) => rule.startsWith('.') ? name.endsWith(rule)
-        : rule.endsWith('/*') ? type.startsWith(rule.slice(0, -1))
-            : type === rule);
+    return rules.some((rule) => rule === '*/*' || rule === '*' ? true
+        : rule.startsWith('.') ? name.endsWith(rule)
+            : rule.endsWith('/*') ? type.startsWith(rule.slice(0, -1))
+                : type === rule);
 }
 /**
  * Adds drag and drop to a .gx-dropzone. data-dragging is set while files hover it and

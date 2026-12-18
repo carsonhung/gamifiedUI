@@ -1,7 +1,7 @@
 # gamifiedui-icons
 
-343 pixel icons drawn on a 16��16 grid for [gamifiedui-css](../gamifiedui-css): 311 common UI and
-game icons in 29 categories (grouped into interface, game, world, life and culture), 10 emoji faces and 22 Hong Kong icons. Every icon also has an animated version.
+384 pixel icons drawn on a 16×16 grid for [gamifiedui-css](../gamifiedui-css): 340 common UI and
+game icons in 30 categories (grouped into interface, game, world, life and culture), 10 emoji faces and 34 Hong Kong icons. Every icon also has an animated version.
 Each icon is one CSS class. It is a mask filled with `currentColor`, so it takes the text
 colour and any `gx-icon` tone.
 
@@ -33,7 +33,7 @@ Icons are decorative, so mark them `aria-hidden="true"` and put the meaning in t
 Also shipped:
 
 - `svg/<name>.svg` files using `fill="currentColor"`, and `svg/ia-<name>.svg` frame strips.
-- `icons.json`, with the name, set, motion and English / �c�� / ?�^ labels for each icon.
+- `icons.json`, with the name, set, motion and English / 繁體 / 简体 labels for each icon.
 
 ## Animated icons
 
@@ -73,32 +73,48 @@ search, home, gear, user, lock, bell, mail, play, pause, sound, info, warning, s
 potion, key, gift, trophy, clock, chat, reload, fire, bolt, sparkle, calendar, hourglass,
 arrow-{right,left,down,up}, upload, download, file, folder, image, trash, edit, copy, link,
 share, eye, filter, logout, cart, pin, flag, bookmark, camera, globe, cloud, sun, moon, music,
-thumb-up, thumb-down.
+thumb-up, thumb-down, price-tag, queue, handshake, cash-register.
 
 **Emoji:** smile, laugh, wink, sad, cry, angry, surprised, love, cool, neutral.
 
 **Hong Kong:**
 
-| Class | �c�� | English |
+| Class | 繁體 | English |
 |---|---|---|
-| `gx-i-egg-tart` | �J�� | Egg tart |
-| `gx-i-milk-tea` | ���� | Milk tea |
-| `gx-i-pineapple-bun` | ���ڥ] | Pineapple bun |
-| `gx-i-dim-sum` | �I�� | Dim sum steamer |
-| `gx-i-egg-waffle` | ���J�J | Egg waffle |
-| `gx-i-fishball` | ���J | Fish balls |
-| `gx-i-tram` | �q�� | Tram |
-| `gx-i-minibus` | �p�� | Red minibus |
-| `gx-i-ferry` | �ѬP�p�� | Star Ferry |
-| `gx-i-junk-boat` | �|�� | Junk boat |
-| `gx-i-bauhinia` | �v���� | Bauhinia |
-| `gx-i-mahjong` | �³� | Mahjong tile |
-| `gx-i-lai-see` | �Q�O | Lai see packet |
-| `gx-i-signal-1`, `-3`, `-8` | ���y | Typhoon signals |
-| `gx-i-lantern` | �OŢ | Lantern |
-| `gx-i-mooncake` | ��� | Mooncake |
-| `gx-i-lion-rock` | ��l�s | Lion Rock |
-| `gx-i-rice-bowl` | ���J | Rice bowl |
+| `gx-i-egg-tart` | 蛋撻 | Egg tart |
+| `gx-i-milk-tea` | 奶茶 | Milk tea |
+| `gx-i-pineapple-bun` | 菠蘿包 | Pineapple bun |
+| `gx-i-dim-sum` | 點心 | Dim sum steamer |
+| `gx-i-egg-waffle` | 雞蛋仔 | Egg waffle |
+| `gx-i-fishball` | 魚蛋 | Fish balls |
+| `gx-i-tram` | 電車 | Tram |
+| `gx-i-minibus` | 小巴 | Red minibus |
+| `gx-i-ferry` | 天星小輪 | Star Ferry |
+| `gx-i-junk-boat` | 帆船 | Junk boat |
+| `gx-i-bauhinia` | 洋紫荊 | Bauhinia |
+| `gx-i-mahjong` | 麻雀 | Mahjong tile |
+| `gx-i-lai-see` | 利是 | Lai see packet |
+| `gx-i-signal-1` | 一號風球 | Typhoon signal 1 |
+| `gx-i-signal-3` | 三號風球 | Typhoon signal 3 |
+| `gx-i-signal-8` | 八號風球 | Typhoon signal 8 |
+| `gx-i-lantern` | 燈籠 | Lantern |
+| `gx-i-mooncake` | 月餅 | Mooncake |
+| `gx-i-lion-rock` | 獅子山 | Lion Rock |
+| `gx-i-hku` | 港大本部大樓 | HKU Main Building |
+| `gx-i-mtr` | 港鐵列車 | MTR train |
+| `gx-i-rice-bowl` | 飯碗 | Rice bowl |
+| `gx-i-grid-waffle` | 格仔餅 | Grid waffle |
+| `gx-i-stinky-tofu` | 臭豆腐 | Stinky tofu |
+| `gx-i-siu-mai` | 燒賣 | Siu mai |
+| `gx-i-xiaolongbao` | 小籠包 | Xiaolongbao |
+| `gx-i-char-siu-bao` | 叉燒包 | Char siu bao |
+| `gx-i-har-gow` | 蝦餃 | Har gow |
+| `gx-i-tofu-pudding` | 豆腐花 | Tofu pudding |
+| `gx-i-chestnut` | 栗子 | Chestnut |
+| `gx-i-street-soup` | 碗仔翅 | Street soup |
+| `gx-i-bowl-pudding` | 砵仔糕 | Bowl pudding |
+| `gx-i-herbal-jelly` | 龜苓膏 | Herbal jelly |
+| `gx-i-fortune-sticks` | 籤筒 | Fortune sticks |
 
 ## Adding an icon
 

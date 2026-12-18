@@ -50,4 +50,10 @@
     --gx-badge-bg: transparent;
     --gx-badge-fg: currentColor;
   }
+
+  /* Inside a button or a card that is itself pressed, a framed badge reads as a second button. */
+  .gx-badge-flat {
+    margin: 0;
+    box-shadow: none;
+  }
 }

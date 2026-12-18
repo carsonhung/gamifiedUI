@@ -58,6 +58,7 @@
                 <li><a href="#party-title" data-i18n="partyTitle">Party</a></li>
                 <li><a href="#bag-title" data-i18n="bagTitle">Bag</a></li>
                 <li><a href="#hud-title" data-i18n="hudTitle">HUD</a></li>
+                <li><a href="#shop-title" data-i18n="shopTitle">Shop</a></li>
                 <li><a href="#board-title" data-i18n="boardTitle">Leaderboard</a></li>
               </ul>
             </li>
@@ -207,6 +208,9 @@
                 <button class="gx-chip" aria-pressed="false" data-i18n="chipDaily">Daily</button>
                 <span class="gx-chip gx-chip-warning self-center" data-i18n="chipNew">New</span>
                 <span class="gx-chip gx-rarity-epic self-center" data-i18n="chipEpic">Epic</span>
+                <span class="gx-chip gx-chip-flat self-center">Cost 12</span>
+                <span class="gx-chip gx-chip-flat gx-chip-success self-center">In stock</span>
+                <span class="gx-chip gx-chip-flat gx-chip-warning self-center">Low</span>
               </div>
             </section>
           </div>
@@ -390,6 +394,7 @@
                 <span class="font-gx text-xs">Hero</span>
                 <span class="gx-badge">Lv 7</span>
                 <span id="status-badge" class="gx-badge gx-badge-success">OK</span>
+                <button class="gx-btn gx-btn-sm" type="button">Buy <span class="gx-badge gx-badge-flat gx-badge-success">Worth it</span></button>
               </div>
               <dl class="mt-4 grid grid-cols-[3rem_1fr_5rem] items-center gap-x-3 gap-y-2 text-sm">
                 <dt class="font-gx text-xs">HP</dt>
@@ -459,6 +464,41 @@
               </div>
             </section>
           </div>
+          <section class="gx-panel" aria-labelledby="picks-title">
+            <h3 id="picks-title" class="gx-panel-title" data-i18n="picksTitle">Stats, picks and versus</h3>
+            <p class="text-sm" data-i18n="picksIntro">Icons and numbers instead of sentences: the words live in aria-label and title.</p>
+            <ul class="gx-stats mt-3">
+              <li><span class="gx-stat gx-stat-hp" data-i18n-label="statHp" title="HP 32 of 40" aria-label="HP 32 of 40"><span class="gx-icon gx-i-heart" aria-hidden="true"></span>32/40</span></li>
+              <li><span class="gx-stat gx-stat-mp" data-i18n-label="statEnergy" title="Energy 12" aria-label="Energy 12"><span class="gx-icon gx-i-bolt" aria-hidden="true"></span>12</span></li>
+              <li><span class="gx-stat gx-stat-xp" data-i18n-label="statQuality" title="Quality 80" aria-label="Quality 80"><span class="gx-icon gx-i-star" aria-hidden="true"></span>80</span></li>
+              <li><span class="gx-stat gx-stat-gold" data-i18n-label="statPrice" title="Price 300" aria-label="Price 300"><span class="gx-icon gx-i-coin" aria-hidden="true"></span>300</span></li>
+              <li><span class="gx-stat gx-stat-bad" data-i18n-label="statDue" title="Due in 2 days" aria-label="Due in 2 days"><span class="gx-icon gx-i-hourglass" aria-hidden="true"></span>2</span></li>
+            </ul>
+            <ul class="gx-stats mt-3" data-i18n-label="tastesLabel" aria-label="Tastes and textures">
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteFluffy" aria-label="Fluffy"><span class="gx-icon gx-i-fluffy" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteCrunchy" aria-label="Crunchy"><span class="gx-icon gx-i-crunchy" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteAroma" aria-label="Aroma"><span class="gx-icon gx-i-aroma" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteBouncy" aria-label="Bouncy"><span class="gx-icon gx-i-bouncy" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteRich" aria-label="Rich"><span class="gx-icon gx-i-rich" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteSilky" aria-label="Silky"><span class="gx-icon gx-i-silky" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteWok" aria-label="Wok"><span class="gx-icon gx-i-wok" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteCandy" aria-label="Sweet"><span class="gx-icon gx-i-candy" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteChili" aria-label="Spicy"><span class="gx-icon gx-i-chili" aria-hidden="true"></span></span></li>
+              <li><span class="gx-stat gx-stat-chip" data-i18n-label="tasteHomemade" aria-label="Homemade"><span class="gx-icon gx-i-homemade" aria-hidden="true"></span></span></li>
+            </ul>
+            <h4 class="font-gx text-xs mt-4" data-i18n="pickDishTitle">Pick a dish</h4>
+            <div id="dish-picker" class="gx-picker" role="group" data-i18n-label="pickDishTitle" aria-label="Pick a dish">
+              <button type="button" class="gx-pick" aria-pressed="true" data-score="84" data-i18n-label="pickEggWaffle" aria-label="Egg waffle, quality 84"><span class="gx-pick-art"><span class="gx-icon gx-i-egg-waffle" aria-hidden="true"></span></span><span class="gx-pick-label">84</span></button>
+              <button type="button" class="gx-pick" aria-pressed="false" data-score="62" data-i18n-label="pickFishball" aria-label="Fish balls, quality 62, 2 left"><span class="gx-pick-art"><span class="gx-icon gx-i-fishball" aria-hidden="true"></span></span><span class="gx-pick-label">62</span><span class="gx-pick-badge">2</span></button>
+              <button type="button" class="gx-pick" aria-pressed="false" data-score="71" data-i18n-label="pickEggTart" aria-label="Egg tart, quality 71"><span class="gx-pick-art"><span class="gx-icon gx-i-egg-tart" aria-hidden="true"></span></span><span class="gx-pick-label">71</span></button>
+              <button type="button" class="gx-pick" disabled data-i18n-label="pickMilkTea" aria-label="Milk tea, already served"><span class="gx-pick-art"><span class="gx-icon gx-i-milk-tea" aria-hidden="true"></span></span><span class="gx-pick-label">90</span></button>
+            </div>
+            <div class="gx-versus mt-4" id="dish-versus">
+              <span class="gx-versus-side"><span class="gx-icon gx-icon-sm gx-i-crowd" aria-hidden="true"></span><span id="versus-us">84</span></span>
+              <span class="gx-versus-track" id="versus-track" role="meter" aria-valuemin="0" aria-valuemax="100"></span>
+              <span class="gx-versus-side"><span id="versus-them">70</span><span class="gx-icon gx-icon-sm gx-i-boss" aria-hidden="true"></span></span>
+            </div>
+          </section>
           <section class="gx-panel" aria-labelledby="hud-title" data-code-extra="reward">
             <h3 id="hud-title" class="gx-panel-title" data-i18n="hudTitle">HUD</h3>
             <div class="grid gap-6 md:grid-cols-2">
@@ -533,6 +573,52 @@
                 <p class="sr-only" aria-live="polite" id="combat-log"></p>
               </div>
             </div>
+          </section>
+          <section class="gx-panel" aria-labelledby="shop-title">
+            <h3 id="shop-title" class="gx-panel-title" data-i18n="shopTitle">Shop</h3>
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="gx-neon gx-neon-flicker" data-i18n="shopOpen">Open</span>
+              <span class="gx-currency"><span class="gx-icon gx-icon-sm gx-i-coin" aria-hidden="true"></span>120</span>
+              <span class="gx-currency gx-currency-gem"><span class="gx-icon gx-icon-sm gx-i-diamond" aria-hidden="true"></span>8</span>
+            </div>
+            <ul class="gx-card-grid mt-4">
+              <li><article class="gx-card gx-shop-item gx-rarity-rare">
+                <span class="gx-card-title"><span class="gx-icon gx-i-potion" aria-hidden="true"></span> <span data-i18n="shopPotion">Green potion</span></span>
+                <span class="gx-card-meta" data-i18n="shopPotionMeta">Restores 20 HP</span>
+                <span class="gx-shop-price"><span class="gx-currency"><span class="gx-icon gx-icon-sm gx-i-coin" aria-hidden="true"></span>40</span><button class="gx-btn gx-btn-sm" type="button" data-gx-sfx="coin" data-i18n="shopBuy">Buy</button></span>
+              </article></li>
+              <li><article class="gx-card gx-shop-item gx-rarity-common" data-state="owned">
+                <span class="gx-card-title"><span class="gx-icon gx-i-shield" aria-hidden="true"></span> <span data-i18n="shopShield">Wood shield</span></span>
+                <span class="gx-card-meta" data-i18n="shopShieldMeta">DEF +2</span>
+                <span class="gx-shop-price"><span class="gx-currency"><span class="gx-icon gx-icon-sm gx-i-coin" aria-hidden="true"></span>25</span><span class="gx-chip gx-chip-flat gx-chip-success" data-i18n="shopOwned">Owned</span></span>
+              </article></li>
+              <li><article class="gx-card gx-shop-item gx-rarity-epic" data-state="short">
+                <span class="gx-card-title"><span class="gx-icon gx-i-sword" aria-hidden="true"></span> <span data-i18n="shopSword">Moon blade</span></span>
+                <span class="gx-card-meta" data-i18n="shopSwordMeta">ATK +14</span>
+                <span class="gx-shop-price"><span class="gx-currency"><span class="gx-icon gx-icon-sm gx-i-coin" aria-hidden="true"></span>300</span><span class="gx-chip gx-chip-flat gx-chip-danger" data-i18n="shopShort">Not enough gold</span></span>
+              </article></li>
+            </ul>
+            <h4 class="mt-6 mb-2 font-gx text-sm uppercase" data-i18n="shopOrders">Orders</h4>
+            <details class="gx-accordion gx-accordion-media" name="orders" open>
+              <summary>
+                <span class="gx-accordion-art grid place-items-center"><span class="gx-icon gx-i-knight" aria-hidden="true"></span></span>
+                <span class="gx-accordion-title"><span data-i18n="orderKnight">Gate guard</span> <span class="gx-chip gx-chip-flat" data-i18n="orderKnightItem">Milk tea</span></span>
+                <span class="gx-accordion-meta">2:00</span>
+              </summary>
+              <div class="gx-accordion-body" data-i18n="orderKnightBody">Less sugar, and quick: the night shift starts soon.</div>
+            </details>
+            <details class="gx-accordion gx-accordion-media" name="orders">
+              <summary>
+                <span class="gx-accordion-art grid place-items-center"><span class="gx-icon gx-i-wizard" aria-hidden="true"></span></span>
+                <span class="gx-accordion-title"><span data-i18n="orderWizard">Old Sage</span> <span class="gx-chip gx-chip-flat" data-i18n="orderWizardItem">Egg tart</span></span>
+                <span class="gx-accordion-meta">5:00</span>
+              </summary>
+              <div class="gx-accordion-body" data-i18n="orderWizardBody">Two of them, still warm.</div>
+            </details>
+            <figure class="gx-quote mt-6">
+              <blockquote data-i18n="shopQuote">Best tea this side of the mountain</blockquote>
+              <figcaption class="gx-quote-by" data-i18n="orderWizard">Old Sage</figcaption>
+            </figure>
           </section>
           <section class="gx-panel" aria-labelledby="board-title">
             <div class="flex flex-wrap items-start justify-between gap-3">
@@ -981,7 +1067,7 @@
           <h2 id="group-icons-title" class="demo-group-title" data-i18n="iconsTitle">Icons</h2>
           <section class="gx-panel" aria-labelledby="icons-title" data-code="off">
             <h3 id="icons-title" class="sr-only" data-i18n="iconsTitle">Icons</h3>
-            <p class="mb-4 text-sm" data-i18n="iconsIntro">341 pixel icons on a 16px grid, including emoji and a Hong Kong set. Each one is a single CSS class.</p>
+            <p class="mb-4 text-sm" data-i18n="iconsIntro">384 pixel icons on a 16px grid, including emoji and a Hong Kong set. Each one is a single CSS class.</p>
             <h4 class="mb-2 font-gx text-sm uppercase" data-i18n="animatedIcons">Animated</h4>
             <p class="mb-3 text-sm" data-i18n="animatedIntro">Frame strips played with steps(). They hold still under reduced motion.</p>
             <ul id="icon-gallery-animated" class="mb-4 grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2"></ul>

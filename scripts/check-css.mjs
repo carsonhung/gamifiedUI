@@ -18,6 +18,7 @@ const COMPONENT_SELECTORS = [
   '.gx-panel',
   '.gx-bar',
   '.gx-badge',
+  '.gx-badge-flat',
   '.gx-dialog',
   '.gx-dialog-scene',
   '.gx-dialog-actions',
@@ -54,6 +55,9 @@ const COMPONENT_SELECTORS = [
   '.gx-menu-item',
   '.gx-dropdown-panel',
   '.gx-accordion',
+  '.gx-accordion-media',
+  '.gx-accordion-art',
+  '.gx-accordion-title',
   '.gx-slider',
   '.gx-table',
   '.gx-rank-1',
@@ -62,7 +66,17 @@ const COMPONENT_SELECTORS = [
   '.gx-stepper',
   '.gx-step-node',
   '.gx-chip',
+  '.gx-chip-flat',
   '.gx-divider',
+  '.gx-stat',
+  '.gx-stat-chip',
+  '.gx-stats',
+  '.gx-picker',
+  '.gx-pick',
+  '.gx-pick-art',
+  '.gx-pick-badge',
+  '.gx-versus',
+  '.gx-versus-track',
   '.gx-skeleton',
   '.gx-rating',
   '.gx-rating-stars',
@@ -115,6 +129,11 @@ const COMPONENT_SELECTORS = [
   '.gx-hint',
   '.gx-credit',
   '.gx-statusbar',
+  '.gx-currency',
+  '.gx-shop-item',
+  '.gx-shop-price',
+  '.gx-neon',
+  '.gx-quote',
 ];
 const UTILITY_CASES = {
   'gx-depth-2': '--gx-depth: calc(var(--gx-px) * 2)',
@@ -165,6 +184,9 @@ async function checkCompiled() {
   if (!/prefers-reduced-motion: reduce[\s\S]*?--gx-motion-fast: 0ms/.test(css)) {
     fail('reduced-motion media query does not zero the motion tokens');
   }
+  if (!/forced-colors: active[\s\S]*?\.gx-bar:{1,2}before\s*\{[^}]*Highlight/.test(css)) {
+    fail('forced colours do not redraw the bar fill');
+  }
   if (!/:lang\(zh-Hans\)[\s\S]*?Fusion Pixel 12px Proportional SC/.test(css)) {
     fail('zh-Hans does not switch --font-gx to the Simplified Chinese pixel font');
   }
@@ -191,11 +213,11 @@ async function checkSourceRules() {
       fail(`${name}: raw hex colour outside tokens.css / themes.css`);
     }
 
-    const hasReducedFallback = /prefers-reduced-motion/.test(source);
+    const hasReducedFallback = /prefers-reduced-motion/.test(source) && /\[data-gx-motion="reduce"\]/.test(source);
     for (const [, value] of source.matchAll(/animation\s*:\s*([^;]+);/g)) {
       const isTokenTimedOnce = value.includes('--gx-motion-') && !value.includes('infinite');
       if (value.trim() !== 'none' && !isTokenTimedOnce && !hasReducedFallback) {
-        fail(`${name}: animation "${value.trim()}" needs motion tokens or a prefers-reduced-motion fallback`);
+        fail(`${name}: animation "${value.trim()}" needs motion tokens, or a fallback for both prefers-reduced-motion and [data-gx-motion="reduce"]`);
       }
     }
   }

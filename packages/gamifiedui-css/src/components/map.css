@@ -216,6 +216,7 @@
   }
 
   .gx-map-glyph {
+    fill: var(--color-gx-on-surface);
     font-size: 12px;
     pointer-events: none;
   }

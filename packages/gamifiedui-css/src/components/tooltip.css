@@ -1,6 +1,7 @@
 /* <span class="gx-tooltip"><button aria-describedby="t1">?</button>
      <span class="gx-tooltip-content" role="tooltip" id="t1">Hint</span></span>
-   Shows on hover (pointer devices) and on keyboard or tap focus. */
+   Shows on hover (pointer devices) and on keyboard or tap focus. gx-tooltip-bottom drops it
+   below; gx-tooltip-end lines it up with the trigger's end edge, for triggers near the edge. */
 @layer components {
   .gx-tooltip {
     position: relative;
@@ -48,6 +49,23 @@
     .gx-tooltip:hover .gx-tooltip-content {
       opacity: 1;
       translate: -50% 0;
+    }
+  }
+
+  /* For triggers near the end edge: the tip hangs back from the trigger's end instead of centring. */
+  .gx-tooltip-end .gx-tooltip-content {
+    left: auto;
+    inset-inline-end: 0;
+    translate: 0 var(--gx-px);
+  }
+
+  .gx-tooltip-end:focus-within .gx-tooltip-content {
+    translate: 0 0;
+  }
+
+  @media (hover: hover) {
+    .gx-tooltip-end:hover .gx-tooltip-content {
+      translate: 0 0;
     }
   }
 }

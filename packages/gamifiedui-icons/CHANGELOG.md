@@ -2,7 +2,23 @@
 
 ## Unreleased
 
+- Icons stay visible under `forced-colors: active` (Windows High Contrast), where they used to turn
+  into blank squares. They take the text colour; set `--gx-icon-forced` on a parent to change it.
+- A hanging `price-tag`, a receding `queue` of three heads, a `handshake`, and a `cash-register`
+  with the drawer open. `fortune-sticks` is a 籤筒 with one stick out, in the Hong Kong set.
+- Three more Hong Kong snacks: `street-soup` (碗仔翅), `bowl-pudding` (砵仔糕) and `herbal-jelly` (龜苓膏).
+- Six cooking staples in the food category: `egg`, `shrimp`, `tofu`, `noodles`, `flour` and `soybean`.
+- New `neon-sign` icon (a hanging lightbox) in the shopping category, animated with `blink`.
+- Eight Hong Kong snacks: `grid-waffle`, `stinky-tofu`, `siu-mai`, `xiaolongbao`, `char-siu-bao`,
+  `har-gow`, `tofu-pudding` and `chestnut`.
+- New `exit` icon (a figure stepping out of an open door) in the navigation category, animated
+  with `nudge-right`, for leaving a place or a screen where `logout` would read as signing out.
+- New `whatsapp`, `facebook`, `threads` and `x-com` icons (one-colour pixel marks for share buttons) in the communication category.
 - New `basket` icon (a woven basket with a handle) in the shop category, animated with `bob`.
+- New `taste` category (Tastes and textures, in the life group) with 10 icons for food games:
+  `fluffy`, `crunchy`, `aroma`, `bouncy`, `rich`, `silky`, `wok`, `candy`, `chili` and
+  `homemade`.
+- New `bubbles` (nature), `layers` (actions) and `crowd` (people) icons.
 
 ## 0.2.0
 
