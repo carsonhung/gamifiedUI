@@ -1,6 +1,6 @@
 # gamifiedui-css
 
-## Unreleased
+## 0.5.0
 
 - Contrast: `vintage` gets a darker `--color-gx-success`, `--color-gx-hp` and `--color-gx-xp`, and
   the default theme a darker `--color-gx-track`, so white on success reads at 4.5:1 and the HP, MP

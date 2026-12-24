@@ -1,6 +1,6 @@
 # gamifiedui-icons
 
-## Unreleased
+## 0.3.0
 
 - Icons stay visible under `forced-colors: active` (Windows High Contrast), where they used to turn
   into blank squares. They take the text colour; set `--gx-icon-forced` on a parent to change it.
