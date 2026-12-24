@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - `music.play(name, { restart: true })` starts a theme from the top, e.g. to replay a fanfare.
 - `music.destroy()` removes the page listeners and closes the audio context.

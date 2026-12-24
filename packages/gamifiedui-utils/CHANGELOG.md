@@ -1,6 +1,6 @@
 # gamifiedui-utils
 
-## Unreleased
+## 0.5.0
 
 - Fix: `timer()` calls `onDone` when it is paused after time ran out but before the next tick.
 - Fix: dropping a file on a disabled `dropzone()` no longer makes the browser open it.
