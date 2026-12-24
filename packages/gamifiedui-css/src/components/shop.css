@@ -11,9 +11,14 @@
     font-family: var(--font-gx);
     font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
-    color: var(--gx-currency-color);
-    text-shadow: 0 var(--gx-px) 0 var(--color-gx-ink);
+    /* Light themes lower --gx-tone-text to darken the number; the icon keeps the bright colour. */
+    color: color-mix(in oklab, var(--gx-currency-color) var(--gx-tone-text, 100%), var(--color-gx-on-surface));
+    text-shadow: 0 var(--gx-depth) 0 var(--color-gx-ink);
     white-space: nowrap;
+  }
+
+  .gx-currency > .gx-icon {
+    color: var(--gx-currency-color);
   }
 
   .gx-currency-gem {
@@ -43,6 +48,7 @@
 
   /* Short on currency: the price turns red so the reason is visible before the click. */
   .gx-shop-item[data-state="short"] .gx-shop-price .gx-currency {
-    --gx-currency-color: var(--color-gx-danger);
+    --gx-tone-text: 100%;
+    --gx-currency-color: color-mix(in oklab, var(--color-gx-danger) 40%, var(--color-gx-on-surface));
   }
 }

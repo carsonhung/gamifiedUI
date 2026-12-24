@@ -155,12 +155,18 @@ export function createMusic(options = {}) {
         bus = null;
     };
     const sync = () => {
+        if (!ctx || !master)
+            return;
         window.clearInterval(timer);
-        if (!ctx || !master || muted || !wanted || document.hidden || !themes.has(wanted)) {
+        if (muted || !wanted || document.hidden || !themes.has(wanted)) {
             release();
-            playing = null;
+            if (!isFinished)
+                playing = null;
             return;
         }
+        // A finished fanfare stays finished, so muting or hiding the tab and coming back never replays it.
+        if (isFinished)
+            return;
         if (playing !== wanted || !bus) {
             release();
             bus = ctx.createGain();
@@ -170,8 +176,6 @@ export function createMusic(options = {}) {
             isFinished = false;
             nextTime = ctx.currentTime + 0.05;
         }
-        if (isFinished)
-            return;
         timer = window.setInterval(tick, TICK_MS);
         tick();
     };
@@ -188,17 +192,22 @@ export function createMusic(options = {}) {
             data[i] = Math.random() * 2 - 1;
         sync();
     };
-    window.addEventListener('pointerdown', unlock, { once: true });
-    window.addEventListener('keydown', unlock, { once: true });
-    document.addEventListener('visibilitychange', sync);
+    const hasPage = typeof window !== 'undefined' && typeof document !== 'undefined';
+    if (hasPage) {
+        window.addEventListener('pointerdown', unlock, { once: true });
+        window.addEventListener('keydown', unlock, { once: true });
+        document.addEventListener('visibilitychange', sync);
+    }
     return {
         define(name, theme) {
             themes.set(name, { theme, lead: parse(theme.lead), bass: parse(theme.bass ?? ''), drums: parseDrums(theme.drums ?? '') });
         },
-        play(name) {
-            if (wanted === name)
+        play(name, { restart = false } = {}) {
+            if (wanted === name && !restart)
                 return;
             wanted = name;
+            playing = null;
+            isFinished = false;
             sync();
         },
         get muted() {
@@ -215,6 +224,20 @@ export function createMusic(options = {}) {
             volume = clamp01(next);
             if (master && ctx)
                 master.gain.setValueAtTime(volume, ctx.currentTime);
+        },
+        destroy() {
+            if (!hasPage)
+                return;
+            window.removeEventListener('pointerdown', unlock);
+            window.removeEventListener('keydown', unlock);
+            document.removeEventListener('visibilitychange', sync);
+            window.clearInterval(timer);
+            release();
+            const old = ctx;
+            ctx = null;
+            master = null;
+            if (old)
+                window.setTimeout(() => void old.close(), fade * 1000 + 200);
         },
     };
 }

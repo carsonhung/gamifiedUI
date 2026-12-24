@@ -43,7 +43,8 @@
 
   .gx-stat-bad {
     --gx-stat-tone: var(--color-gx-danger);
-    --gx-stat-fg: var(--color-gx-danger);
+    /* Danger is a fill colour; mixed towards the text colour it reads as text in every theme. */
+    --gx-stat-fg: color-mix(in oklab, var(--color-gx-danger) 40%, var(--color-gx-on-surface));
   }
 
   .gx-stat-muted {

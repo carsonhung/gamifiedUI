@@ -21,7 +21,7 @@
     --color-gx-hp: #e5484d;
     --color-gx-mp: #3b82f6;
     --color-gx-xp: #a3e635;
-    --color-gx-track: #3a3a5c;
+    --color-gx-track: #343454;
     --color-gx-selected: #5c5c66;
     --color-gx-on-selected: #fff;
     --color-gx-common: #9ca3af;
@@ -99,7 +99,7 @@
     --color-gx-hp: #e5484d;
     --color-gx-mp: #3b82f6;
     --color-gx-xp: #a3e635;
-    --color-gx-track: #3a3a5c;
+    --color-gx-track: #343454;
     --color-gx-selected: #5c5c66;
     --color-gx-on-selected: #fff;
     --font-gx: "Press Start 2P", "Fusion Pixel 12px Proportional TC", ui-monospace, monospace;
@@ -122,6 +122,8 @@
     --gx-bar-easing: initial;
     --gx-sheen: initial;
     --gx-stripe: initial;
+    --gx-tone-text: initial;
+    --gx-on-accent: initial;
   }
 
   [data-gx-theme="vintage"] {
@@ -138,13 +140,13 @@
     --color-gx-on-primary: #fff;
     --color-gx-danger: #d93a3a;
     --color-gx-on-danger: #fff;
-    --color-gx-success: #2f9e5b;
+    --color-gx-success: #258048;
     --color-gx-on-success: #fff;
     --color-gx-warning: #e8a317;
     --color-gx-on-warning: #1f2937;
-    --color-gx-hp: #e04848;
+    --color-gx-hp: #d43a3a;
     --color-gx-mp: #4a6fd8;
-    --color-gx-xp: #59a832;
+    --color-gx-xp: #428520;
     --color-gx-track: #c7d6f2;
     --color-gx-selected: #d6e2fb;
     --color-gx-on-selected: #1f2937;
@@ -166,6 +168,8 @@
     --gx-bar-easing: ease-out;
     --gx-sheen: 0;
     --gx-stripe: 0;
+    --gx-tone-text: 40%;
+    --gx-on-accent: #fff;
   }
 
   [data-gx-theme="glass"] {
@@ -576,7 +580,7 @@
 
   .gx-badge {
     --gx-badge-bg: var(--color-gx-accent);
-    --gx-badge-fg: var(--color-gx-ink);
+    --gx-badge-fg: var(--gx-on-accent, var(--color-gx-ink));
     margin: var(--gx-px);
     font-family: var(--font-gx);
     text-transform: var(--gx-case, uppercase);
@@ -2869,7 +2873,13 @@
 
   .gx-stat-bad {
     --gx-stat-tone: var(--color-gx-danger);
-    --gx-stat-fg: var(--color-gx-danger);
+    --gx-stat-fg: #e29f98;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .gx-stat-bad {
+      --gx-stat-fg: color-mix(in oklab, var(--color-gx-danger) 40%, var(--color-gx-on-surface));
+    }
   }
 
   .gx-stat-muted {
@@ -3450,7 +3460,7 @@
 
   .gx-flip-back {
     font-family: var(--font-gx);
-    color: var(--color-gx-ink);
+    color: var(--gx-on-accent, var(--color-gx-ink));
     background: var(--color-gx-accent);
     font-size: 2.25rem;
     animation-name: gx-flip-back;
@@ -4541,7 +4551,13 @@
 
   @media (hover: hover) {
     .gx-file-remove:hover {
-      color: var(--color-gx-danger);
+      color: #e29f98;
+    }
+
+    @supports (color: color-mix(in lab, red, red)) {
+      .gx-file-remove:hover {
+        color: color-mix(in oklab, var(--color-gx-danger) 40%, var(--color-gx-on-surface));
+      }
     }
   }
 
@@ -4570,7 +4586,13 @@
   .gx-file[data-state="error"] .gx-file-status:before {
     content: "! ";
     font-family: var(--font-gx);
-    color: var(--color-gx-danger);
+    color: #e29f98;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .gx-file[data-state="error"] .gx-file-status:before {
+      color: color-mix(in oklab, var(--color-gx-danger) 40%, var(--color-gx-on-surface));
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -5673,12 +5695,25 @@
     font-family: var(--font-gx);
     font-variant-numeric: tabular-nums;
     color: var(--gx-currency-color);
-    text-shadow: 0 var(--gx-px) 0 var(--color-gx-ink);
-    white-space: nowrap;
     align-items: center;
     gap: .375rem;
     font-size: .875rem;
     display: inline-flex;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .gx-currency {
+      color: color-mix(in oklab, var(--gx-currency-color) var(--gx-tone-text, 100%), var(--color-gx-on-surface));
+    }
+  }
+
+  .gx-currency {
+    text-shadow: 0 var(--gx-depth) 0 var(--color-gx-ink);
+    white-space: nowrap;
+  }
+
+  .gx-currency > .gx-icon {
+    color: var(--gx-currency-color);
   }
 
   .gx-currency-gem {
@@ -5706,7 +5741,14 @@
   }
 
   .gx-shop-item[data-state="short"] .gx-shop-price .gx-currency {
-    --gx-currency-color: var(--color-gx-danger);
+    --gx-tone-text: 100%;
+    --gx-currency-color: #e29f98;
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .gx-shop-item[data-state="short"] .gx-shop-price .gx-currency {
+      --gx-currency-color: color-mix(in oklab, var(--color-gx-danger) 40%, var(--color-gx-on-surface));
+    }
   }
 
   .gx-neon {

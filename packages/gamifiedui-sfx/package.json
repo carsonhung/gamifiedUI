@@ -38,7 +38,8 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "check": "node scripts/check-dist.mjs"
+    "check": "node scripts/check-dist.mjs",
+    "test": "node --test test/sfx.test.mjs"
   },
   "devDependencies": {
     "typescript": "~5.9.3"

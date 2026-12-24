@@ -22,7 +22,7 @@
     --color-gx-hp: #e5484d;
     --color-gx-mp: #3b82f6;
     --color-gx-xp: #a3e635;
-    --color-gx-track: #3a3a5c;
+    --color-gx-track: #343454;
     --color-gx-selected: #5c5c66;
     --color-gx-on-selected: #ffffff;
     --font-gx: "Press Start 2P", "Fusion Pixel 12px Proportional TC", ui-monospace, monospace;
@@ -45,6 +45,8 @@
     --gx-bar-easing: initial;
     --gx-sheen: initial;
     --gx-stripe: initial;
+    --gx-tone-text: initial;
+    --gx-on-accent: initial;
   }
 
   /* Vintage desktop: a classic Windows PC game. White window frames with thin grey borders,
@@ -64,13 +66,13 @@
     --color-gx-on-primary: #ffffff;
     --color-gx-danger: #d93a3a;
     --color-gx-on-danger: #ffffff;
-    --color-gx-success: #2f9e5b;
+    --color-gx-success: #258048;
     --color-gx-on-success: #ffffff;
     --color-gx-warning: #e8a317;
     --color-gx-on-warning: #1f2937;
-    --color-gx-hp: #e04848;
+    --color-gx-hp: #d43a3a;
     --color-gx-mp: #4a6fd8;
-    --color-gx-xp: #59a832;
+    --color-gx-xp: #428520;
     --color-gx-track: #c7d6f2;
     --color-gx-selected: #d6e2fb;
     --color-gx-on-selected: #1f2937;
@@ -93,6 +95,8 @@
     --gx-bar-easing: ease-out;
     --gx-sheen: 0;
     --gx-stripe: 0;
+    --gx-tone-text: 40%;
+    --gx-on-accent: #ffffff;
   }
 
   /* Spatial glass, after XR headset UIs: lightly translucent flat surfaces with a thin light rim,

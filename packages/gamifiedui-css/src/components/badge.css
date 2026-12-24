@@ -1,7 +1,7 @@
 @layer components {
   .gx-badge {
     --gx-badge-bg: var(--color-gx-accent);
-    --gx-badge-fg: var(--color-gx-ink);
+    --gx-badge-fg: var(--gx-on-accent, var(--color-gx-ink));
 
     display: inline-flex;
     align-items: center;

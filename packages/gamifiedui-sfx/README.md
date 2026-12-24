@@ -113,8 +113,10 @@ music.define('town', {
 music.define('fanfare', { bpm: 150, lead: 'C5 E5 G5 C6 - - - .', isLoop: false });
 
 music.play('town'); // safe to call on every render
+music.play('fanfare', { restart: true }); // from the top, even if it was the last one played
 music.play(null);   // stop
 music.muted = true;
+music.destroy();    // when the game unmounts: removes listeners, closes the audio
 ```
 
 | Theme field | Meaning |

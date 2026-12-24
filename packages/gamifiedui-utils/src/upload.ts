@@ -81,10 +81,11 @@ export function dropzone(zone: HTMLElement, options: DropzoneOptions): DropzoneH
     e.preventDefault();
     if (depth++ === 0) zone.dataset.dragging = '';
   };
+  // A disabled zone still claims the drop; otherwise the browser would open the file and leave the page.
   const onOver = (e: DragEvent): void => {
-    if (!hasFiles(e) || isDisabled()) return;
+    if (!hasFiles(e)) return;
     e.preventDefault();
-    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    if (e.dataTransfer) e.dataTransfer.dropEffect = isDisabled() ? 'none' : 'copy';
   };
   const onLeave = (e: DragEvent): void => {
     if (!hasFiles(e)) return;
@@ -92,11 +93,11 @@ export function dropzone(zone: HTMLElement, options: DropzoneOptions): DropzoneH
     if (depth === 0) delete zone.dataset.dragging;
   };
   const onDrop = (e: DragEvent): void => {
-    if (!hasFiles(e) || isDisabled()) return;
+    if (!hasFiles(e)) return;
     e.preventDefault();
     depth = 0;
     delete zone.dataset.dragging;
-    if (e.dataTransfer) take(e.dataTransfer.files);
+    if (e.dataTransfer && !isDisabled()) take(e.dataTransfer.files);
   };
   const onChange = (): void => {
     if (input?.files?.length) take(input.files);
