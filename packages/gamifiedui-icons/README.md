@@ -18,7 +18,7 @@ npm i gamifiedui-icons
 
 ```html
 <!-- No build step: every icon as plain CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gamifiedui-icons@0.2/src/all.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gamifiedui-icons@0.3/src/all.css">
 ```
 
 ```html
