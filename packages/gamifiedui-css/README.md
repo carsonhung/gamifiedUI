@@ -182,6 +182,8 @@ defaulting to the square pixel look: `--gx-radius`, `--gx-radius-control`, `--gx
 `--gx-radius-field`, `--gx-radius-check`, `--gx-elevation`, `--gx-case`, `--color-gx-frame`,
 `--gx-line`, `--gx-focus-width`,
 `--gx-bevel`, `--gx-sheen`, `--gx-bar-height`, `--gx-bar-texture` and `--gx-bar-easing`.
+Where the accent is dark, set `--gx-on-accent` for text on it; on light surfaces, lower
+`--gx-tone-text` (100% by default) to darken gold and gem amounts.
 `--gx-px` stays the sizing grid, so thinner lines never shrink icons or spacing. Every animation stops under
 `prefers-reduced-motion: reduce` or inside `data-gx-motion="reduce"` (for an in-app setting).
 

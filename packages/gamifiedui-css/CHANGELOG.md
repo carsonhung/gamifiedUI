@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- Contrast: `vintage` gets a darker `--color-gx-success`, `--color-gx-hp` and `--color-gx-xp`, and
+  the default theme a darker `--color-gx-track`, so white on success reads at 4.5:1 and the HP, MP
+  and XP fills stand out from their track at 3:1.
+- Contrast: the red text of `gx-stat-bad`, a `short` shop price and file errors is mixed towards the
+  theme's text colour, so it is readable on panels.
+- Contrast: `gx-currency` numbers are darkened in `vintage` by the new `--gx-tone-text` theme hook, and
+  their drop shadow follows `--gx-depth`, so flat themes no longer show the number twice.
+- Contrast: the default `gx-badge` and the `gx-flip` face use white text on `vintage`'s dark accent, set
+  by the new `--gx-on-accent` theme hook.
 - High contrast: under `forced-colors: active` (Windows High Contrast) frames become outlines, and
   bars, sliders, ratings, switches, spinners, calendars and every pressed, selected or current part
   are redrawn in system colours. Before, bars and frames disappeared.

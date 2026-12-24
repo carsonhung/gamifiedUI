@@ -16,7 +16,7 @@
   "scripts": {
     "build": "npm run build:packages && npm run build --workspace=gamifiedui-demo",
     "build:packages": "npm run build --workspace=gamifiedui-icons && npm run build --workspace=gamifiedui-css && npm run build --workspace=gamifiedui-utils && npm run build --workspace=gamifiedui-sfx",
-    "test": "node scripts/check-css.mjs && node scripts/check-docs.mjs && npm run check --workspace=gamifiedui-icons && npm run check --workspace=gamifiedui-css && npm run check --workspace=gamifiedui-utils && npm run test --workspace=gamifiedui-utils && npm run check --workspace=gamifiedui-sfx",
+    "test": "node scripts/check-css.mjs && node scripts/check-contrast.mjs && node scripts/check-docs.mjs && npm run check --workspace=gamifiedui-icons && npm run check --workspace=gamifiedui-css && npm run check --workspace=gamifiedui-utils && npm run test --workspace=gamifiedui-utils && npm run check --workspace=gamifiedui-sfx && npm run test --workspace=gamifiedui-sfx",
     "demo": "npm run dev --workspace=gamifiedui-demo"
   },
   "devDependencies": {

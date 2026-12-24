@@ -19,6 +19,7 @@ export interface SayOptions extends VoiceStyle {
 export interface Voice {
     say(text: string, options?: SayOptions): void;
     blips(text: string, style?: VoiceStyle): void;
+    /** Stops the spoken line and any talk blips still to come. */
     cancel(): void;
     muted: boolean;
 }

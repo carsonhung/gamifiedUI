@@ -157,7 +157,7 @@ See the [gamifiedui-sfx README](packages/gamifiedui-sfx/README.md) for the sound
 
 ```bash
 npm install
-npm test               # Tailwind compile, CSS and docs checks, utils unit tests, and freshness checks for every dist
+npm test               # Tailwind compile, CSS, contrast and docs checks, utils and sfx unit tests, and freshness checks for every dist
 npm run build:packages # rebuild icons, CDN CSS, utils and sfx dist (commit the results)
 npm run demo           # playground at http://localhost:5173
 npm run build          # packages, then the demo

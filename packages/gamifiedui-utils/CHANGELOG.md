@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fix: `timer()` calls `onDone` when it is paused after time ran out but before the next tick.
+- Fix: dropping a file on a disabled `dropzone()` no longer makes the browser open it.
 - Fix: `toast()` stays open while it is hovered or focused, even if the other one ends, and never
   closes early from a leftover timeout.
 - Fix: calling `rollNumber()` during a roll carries on from the number on screen instead of

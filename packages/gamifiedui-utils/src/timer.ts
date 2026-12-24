@@ -96,7 +96,8 @@ export function timer(root: HTMLElement, seconds: number, options: TimerOptions 
 
   const tick = (): void => {
     render();
-    if (!isFinished()) return;
+    // A callback may have paused (and so finished) the timer during render.
+    if (interval === null || !isFinished()) return;
     stopInterval();
     options.onDone?.();
   };
@@ -109,8 +110,10 @@ export function timer(root: HTMLElement, seconds: number, options: TimerOptions 
       render();
     },
     pause() {
+      const wasRunning = interval !== null;
       stopInterval();
       render();
+      if (wasRunning && isFinished()) options.onDone?.();
     },
     reset(next = total) {
       stopInterval();

@@ -46,7 +46,7 @@ globalThis.window = globalThis;
 globalThis.matchMedia = () => ({ matches: isReduced });
 globalThis.document = { createElement: () => new FakeElement(), documentElement: new FakeElement() };
 
-const { autoAdvanceMs, cooldown, fitWidthZoom, formatBytes, formatDuration, graphemes, isCoolingDown, matchesAccept, rollNumber, toast, typewriter, zoomAround } =
+const { autoAdvanceMs, cooldown, dropzone, fitWidthZoom, formatBytes, formatDuration, graphemes, isCoolingDown, matchesAccept, rollNumber, timer, toast, typewriter, zoomAround } =
   await import('../dist/index.js');
 
 let now = 0;
@@ -141,6 +141,53 @@ test('typewriter types by grapheme, and shows the line at once under reduced mot
   isReduced = true;
   typewriter(el, 'Hello');
   assert.equal(el.textContent, 'Hello');
+});
+
+test('timer: pausing after time ran out, before the next tick, still reports done once', () => {
+  globalThis.HTMLTimeElement ??= class {};
+  let doneCount = 0;
+  const handle = timer(new FakeElement(), 1, { onDone: () => doneCount++, autoStart: true });
+  advance(500);
+  handle.pause();
+  assert.equal(doneCount, 0);
+  handle.start();
+  now += 600;
+  handle.pause();
+  handle.pause();
+  handle.start();
+  advance(1000);
+  assert.equal(doneCount, 1);
+});
+
+test('timer: pausing from a callback on the last tick reports done once', () => {
+  let doneCount = 0;
+  const handle = timer(new FakeElement(), 1, {
+    onDone: () => doneCount++,
+    onStateChange: (state) => state === 'done' && handle.pause(),
+  });
+  handle.start();
+  advance(2000);
+  assert.equal(doneCount, 1);
+});
+
+test('dropzone: a disabled zone claims the drop but takes no files', () => {
+  const zone = new FakeElement();
+  const input = Object.assign(new FakeElement(), { disabled: true, accept: '', multiple: true });
+  const taken = [];
+  dropzone(zone, { input, onFiles: (files) => taken.push(...files) });
+  const send = (type) => {
+    const event = new Event(type, { cancelable: true });
+    event.dataTransfer = { types: ['Files'], files: [{ name: 'a.png', type: 'image/png', size: 1 }], dropEffect: '' };
+    zone.dispatchEvent(event);
+    return event;
+  };
+  assert.equal(send('dragover').dataTransfer.dropEffect, 'none');
+  assert.equal(send('drop').defaultPrevented, true);
+  assert.equal(taken.length, 0);
+  input.disabled = false;
+  assert.equal(send('dragover').dataTransfer.dropEffect, 'copy');
+  send('drop');
+  assert.equal(taken.length, 1);
 });
 
 test('matchesAccept follows the accept attribute', () => {

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `music.play(name, { restart: true })` starts a theme from the top, e.g. to replay a fanfare.
+- `music.destroy()` removes the page listeners and closes the audio context.
+- Fix: `createMusic()` no longer crashes during server-side rendering.
+- Fix: a finished fanfare no longer replays when the tab is shown again or the music is unmuted.
+- Fix: muting or cancelling a voice also stops talk blips still to come, and blips that start before
+  the first user gesture no longer leave the voice silent.
 - Music themes take optional `leadWave` and `bassWave` (balanced per wave), a `drums` score
   (`k`, `s`, `h`) and `isLoop: false` for one-shot fanfares.
 - Switching themes now fades the old one out (`fade`, 0.4 s by default; 0 cuts as before).

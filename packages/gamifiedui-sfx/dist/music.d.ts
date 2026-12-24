@@ -29,13 +29,19 @@ export interface MusicOptions {
     /** Seconds a theme takes to fade out when another takes over; 0 cuts. */
     fade?: number;
 }
+export interface MusicPlayOptions {
+    /** Starts the theme from the top even if it is already the current one, e.g. to replay a fanfare. */
+    restart?: boolean;
+}
 export interface Music {
     define(name: string, theme: MusicTheme): void;
     /** Starts or switches to a theme; null stops. Safe to call on every render: the same name keeps playing. */
-    play(name: string | null): void;
+    play(name: string | null, options?: MusicPlayOptions): void;
     muted: boolean;
     /** 0 to 1. */
     volume: number;
+    /** Fades out, removes the page listeners and closes the audio context. The music stays silent afterwards. */
+    destroy(): void;
 }
 export declare function noteFrequency(name: string): number;
 /** Browsers only allow audio after a user gesture, so the audio context is made on the first one. */
