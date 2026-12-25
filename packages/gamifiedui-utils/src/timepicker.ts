@@ -442,7 +442,9 @@ export function timePicker(
     }
     const [startText = '', endText = ''] = options.endInput ? [input.value, options.endInput.value] : input.value.split(separator);
     const start = toText(startText);
-    list.setRange(start ? { start, end: toText(endText) } : null);
+    const end = toText(endText);
+    const isBackwards = Boolean(start && end && end < start);
+    list.setRange(start ? { start, end: isBackwards && options.allowOvernight === false ? null : end } : null);
   };
 
   const onToggleClick = (): void => {
@@ -464,6 +466,14 @@ export function timePicker(
   panel.addEventListener('toggle', onToggle);
   input.addEventListener('change', readFields);
   options.endInput?.addEventListener('change', readFields);
+  // The fields are the source of truth, so a starting value goes into them when they are empty.
+  if (!isRange && options.value && !input.value) input.value = list.value ?? '';
+  if (isRange && options.range && !input.value) {
+    const { start = '', end = null } = list.range ?? {};
+    input.value = start;
+    if (end && options.endInput) options.endInput.value = end;
+    else if (end) input.value += `${separator}${end}`;
+  }
   readFields();
 
   return {

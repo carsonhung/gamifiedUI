@@ -1528,6 +1528,17 @@
     left: 50%;
   }
 
+  .gx-tooltip-content:after {
+    content: "";
+    height: calc(var(--gx-px) * 3);
+    position: absolute;
+    inset: 100% 0 auto;
+  }
+
+  .gx-tooltip-bottom .gx-tooltip-content:after {
+    inset: auto 0 100%;
+  }
+
   .gx-tooltip-bottom .gx-tooltip-content {
     top: calc(100% + var(--gx-px) * 3);
     translate: -50% calc(var(--gx-px) * -1);
@@ -1536,12 +1547,14 @@
 
   .gx-tooltip:focus-within .gx-tooltip-content {
     opacity: 1;
+    pointer-events: auto;
     translate: -50%;
   }
 
   @media (hover: hover) {
     .gx-tooltip:hover .gx-tooltip-content {
       opacity: 1;
+      pointer-events: auto;
       translate: -50%;
     }
   }
@@ -1560,6 +1573,11 @@
     .gx-tooltip-end:hover .gx-tooltip-content {
       translate: 0;
     }
+  }
+
+  .gx-tooltip[data-dismissed] .gx-tooltip-content {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .gx-tabs {
