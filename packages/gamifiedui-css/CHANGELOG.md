@@ -11,6 +11,8 @@
   their drop shadow follows `--gx-depth`, so flat themes no longer show the number twice.
 - Contrast: the default `gx-badge` and the `gx-flip` face use white text on `vintage`'s dark accent, set
   by the new `--gx-on-accent` theme hook.
+- Contrast: `gx-neon` lettering is mixed with the theme's text colour instead of white, so signs are
+  readable in `vintage`.
 - High contrast: under `forced-colors: active` (Windows High Contrast) frames become outlines, and
   bars, sliders, ratings, switches, spinners, calendars and every pressed, selected or current part
   are redrawn in system colours. Before, bars and frames disappeared.

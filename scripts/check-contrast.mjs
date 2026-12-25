@@ -11,6 +11,7 @@ const PAIRS = [
   ['on-accent', 'accent', TEXT],
   ['danger-text', 'surface', TEXT],
   ['danger-text', 'chip', TEXT],
+  ['neon-text', 'surface', TEXT],
   ['gold-text', 'surface', TEXT],
   ['diamond-text', 'surface', TEXT],
   ['focus', 'surface', GRAPHIC],
@@ -84,6 +85,10 @@ for (const file of ['stat', 'shop', 'upload']) {
   found.forEach((m) => shares.add(Number(m[1]) / 100));
 }
 
+const NEON_TEXT = /color-mix\(in oklab, var\(--gx-neon\) (\d+)%, var\(--color-gx-on-surface\)\)/;
+const neonShare = NEON_TEXT.exec(await read('components/neon.css'));
+if (!neonShare) throw new Error('[check-contrast] neon.css no longer mixes its lettering');
+
 const failures = [];
 for (const [name, theme] of [['default', {}], ...themes.map((m) => [m[1], tokens(m[2])])]) {
   const values = { ...defaults, ...theme };
@@ -99,6 +104,7 @@ for (const [name, theme] of [['default', {}], ...themes.map((m) => [m[1], tokens
     const toneShare = values['tone-text']?.endsWith('%') ? parseFloat(values['tone-text']) / 100 : 1;
     const fronts =
       fg === 'danger-text' ? [...shares].map((share) => asText('danger', share))
+      : fg === 'neon-text' ? [asText('accent', Number(neonShare[1]) / 100)]
       : fg.endsWith('-text') ? [asText(fg.replace('-text', ''), toneShare)]
       : [colour(fg, back)];
     for (const front of fronts) {
