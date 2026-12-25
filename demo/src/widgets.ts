@@ -4,11 +4,13 @@ import icons from 'gamifiedui-icons/icons.json';
 import {
   burst,
   cooldown,
+  dropdown,
   floatText,
   isCoolingDown,
   quantity,
   rollNumber,
   sliderFill,
+  tooltips,
   type BurstOptions,
 } from 'gamifiedui-utils';
 
@@ -62,29 +64,14 @@ function setupMenus(): void {
   const drawer = byId<HTMLDialogElement>('drawer');
   byId('open-drawer').addEventListener('click', () => drawer.showModal());
 
-  const dropdown = byId<HTMLDetailsElement>('sort-dropdown');
-  const summary = dropdown.querySelector('summary');
-  const options = Array.from(dropdown.querySelectorAll<HTMLButtonElement>('[data-sort]'));
-  const close = (): void => {
-    if (!dropdown.open) return;
-    dropdown.open = false;
-    summary?.focus();
-  };
-  options.forEach((option) => {
-    option.addEventListener('click', () => {
-      options.forEach((o) => {
-        if (o === option) o.setAttribute('aria-current', 'true');
-        else o.removeAttribute('aria-current');
-      });
-      close();
-    });
+  const sort = byId<HTMLDetailsElement>('sort-dropdown');
+  dropdown(sort, {
+    onSelect(item) {
+      sort.querySelector('[aria-current]')?.removeAttribute('aria-current');
+      item.setAttribute('aria-current', 'true');
+    },
   });
-  dropdown.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  });
-  document.addEventListener('click', (e) => {
-    if (dropdown.open && e.target instanceof Node && !dropdown.contains(e.target)) dropdown.open = false;
-  });
+  tooltips();
 
   const pages = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-page]'));
   let current = 1;

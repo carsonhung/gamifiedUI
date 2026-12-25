@@ -17,6 +17,8 @@ export { rollNumber, type RollOptions } from './counter.js';
 export { quantity, type QuantityHandle, type QuantityOptions } from './quantity.js';
 export { cooldown, isCoolingDown, type CooldownHandle, type CooldownOptions } from './cooldown.js';
 export { burst, floatText, type BurstKind, type BurstOptions, type FloatKind, type FloatOptions } from './effects.js';
+export { dropdown, type DropdownHandle, type DropdownOptions } from './dropdown.js';
+export { tooltips } from './tooltip.js';
 export { sliderFill, tabs, videoPlayOverlay, type TabsHandle } from './controls.js';
 export { DAY_PART_ANGLES, dayCycle, type DayCycleOptions, type DayPart, type DayWeather } from './daycycle.js';
 export { soundControl, type SoundControlHandle, type SoundControlOptions, type SoundTarget } from './sound.js';

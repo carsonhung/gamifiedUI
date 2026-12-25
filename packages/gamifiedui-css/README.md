@@ -56,7 +56,7 @@ Any other value can be set inline: `style="--gx-sprite-frames: 24"`. For Chinese
 | `gx-alert` | block, `role="alert"` only if urgent | `gx-alert-{info,success,warning,danger}`, parts `-icon`, `-title`, `-body` |
 | `gx-toast` | inside one `gx-toast-stack` region; `role="status"` / `"alert"` | same tones + `gx-toast-achievement`, parts `-icon`, `-title`, `-body`, `-close`; `data-leaving` plays the exit |
 | `gx-spinner` | inside `role="status"` with text | `gx-spinner-lg` |
-| `gx-tooltip` | wrapper; content `role="tooltip"` linked by `aria-describedby` | `gx-tooltip-bottom`, `gx-tooltip-end` |
+| `gx-tooltip` | wrapper; content `role="tooltip"` linked by `aria-describedby` | `gx-tooltip-bottom`, `gx-tooltip-end`; `tooltips()` from `gamifiedui-utils` adds Escape |
 | `gx-tabs` / `gx-tab` | `role="tablist"` / `role="tab"` + `aria-selected` | panel: `gx-panel gx-tab-panel` |
 | `gx-field`, `gx-input` | `<input>`, `<textarea>`, `<select>` | `gx-field-{label,hint,error}`, `aria-invalid="true"` |
 | `gx-checkbox`, `gx-radio`, `gx-switch` | native inputs (`role="switch"` for the switch) in `label.gx-choice` | |
@@ -70,7 +70,7 @@ Any other value can be set inline: `style="--gx-sprite-frames: 24"`. For Chinese
 | `gx-avatar` | `<span>` with an `<img alt>`, or initials + `role="img" aria-label` | `gx-avatar-{sm,lg}`, `gx-rarity-*` |
 | `gx-video` | `gx-frame gx-video` > `gx-video-screen` > `<video controls>` with `<track kind="captions">` | `gx-video-play` start overlay (a real `<button>`) |
 | `gx-menu` / `gx-menu-item` | `<ul>` of `<button>`s or links; blinking ▶ cursor on hover, focus and `aria-current` | `gx-menu-hint` |
-| `gx-dropdown` | `<details>` > `<summary>` + `gx-dropdown-panel` | `gx-dropdown-end` |
+| `gx-dropdown` | `<details>` > `<summary>` + `gx-dropdown-panel`; `dropdown()` from `gamifiedui-utils` closes it on Escape, an outside click or a choice | `gx-dropdown-end` |
 | `gx-accordion` | `<details>` (share a `name` for one-open-at-a-time) | `gx-accordion-meta`, `gx-accordion-body`; `gx-accordion-media` with `gx-accordion-art` and `gx-accordion-title` leads with a picture |
 | `gx-slider` | `<input type="range">`; script sets `--gx-value` (0..1) for the WebKit fill | `gx-slider-{hp,mp,xp}` |
 | `gx-table` | `<table>` in `gx-table-wrap`; `tr[aria-current]` highlights a row | `gx-table-num`, `gx-rank` + `gx-rank-{1,2,3}` |

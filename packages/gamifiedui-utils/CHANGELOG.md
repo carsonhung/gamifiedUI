@@ -2,6 +2,12 @@
 
 ## 0.5.0
 
+- `dropdown(details, { onSelect? })`: closes a `gx-dropdown` on Escape, an outside click, focus moving
+  on or a chosen item, and returns focus to its summary.
+- `tooltips()`: lets Escape dismiss a showing `gx-tooltip`. Call it once per page.
+- Fix: `datePicker()` and `timePicker()` use their `value` and `range` options, filling empty fields;
+  they used to be ignored.
+- Fix: `timePicker()` with `allowOvernight: false` ignores a typed end that is earlier than the start.
 - Fix: `timer()` calls `onDone` when it is paused after time ran out but before the next tick.
 - Fix: dropping a file on a disabled `dropzone()` no longer makes the browser open it.
 - Fix: `toast()` stays open while it is hovered or focused, even if the other one ends, and never

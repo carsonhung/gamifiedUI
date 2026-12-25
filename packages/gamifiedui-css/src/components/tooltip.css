@@ -1,6 +1,7 @@
 /* <span class="gx-tooltip"><button aria-describedby="t1">?</button>
      <span class="gx-tooltip-content" role="tooltip" id="t1">Hint</span></span>
-   Shows on hover (pointer devices) and on keyboard or tap focus. gx-tooltip-bottom drops it
+   Shows on hover (pointer devices) and on keyboard or tap focus, and stays while the pointer is
+   on the tip. tooltips() from gamifiedui-utils adds Escape, which sets data-dismissed. gx-tooltip-bottom drops it
    below; gx-tooltip-end lines it up with the trigger's end edge, for triggers near the edge. */
 @layer components {
   .gx-tooltip {
@@ -34,6 +35,18 @@
       translate var(--gx-motion-fast) steps(2, end);
   }
 
+  /* Bridges the gap, so the pointer can travel from the trigger to the tip. */
+  .gx-tooltip-content::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(var(--gx-px) * 3);
+  }
+
+  .gx-tooltip-bottom .gx-tooltip-content::after {
+    inset: auto 0 100%;
+  }
+
   .gx-tooltip-bottom .gx-tooltip-content {
     top: calc(100% + var(--gx-px) * 3);
     bottom: auto;
@@ -42,12 +55,14 @@
 
   .gx-tooltip:focus-within .gx-tooltip-content {
     opacity: 1;
+    pointer-events: auto;
     translate: -50% 0;
   }
 
   @media (hover: hover) {
     .gx-tooltip:hover .gx-tooltip-content {
       opacity: 1;
+      pointer-events: auto;
       translate: -50% 0;
     }
   }
@@ -67,5 +82,10 @@
     .gx-tooltip-end:hover .gx-tooltip-content {
       translate: 0 0;
     }
+  }
+
+  .gx-tooltip[data-dismissed] .gx-tooltip-content {
+    opacity: 0;
+    pointer-events: none;
   }
 }

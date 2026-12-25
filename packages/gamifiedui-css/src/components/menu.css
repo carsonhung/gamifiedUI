@@ -1,6 +1,7 @@
 /* Start-screen menu: a list of buttons or links with a ▶ cursor on the focused or current item.
    Dropdown: <details class="gx-dropdown"><summary class="gx-btn">...</summary>
    <div class="gx-dropdown-panel"><ul class="gx-menu">...</ul></div></details>.
+   dropdown() from gamifiedui-utils closes it on Escape, an outside click or a choice.
    This is a disclosure list, not role="menu"; add role="menu" only with full arrow-key handling. */
 @layer components {
   .gx-menu {
