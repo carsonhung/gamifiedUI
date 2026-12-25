@@ -2,6 +2,8 @@
 
 ## 0.5.0
 
+- Tooltip: a `gx-tooltip` stays open while the pointer is on the tip, and hides with `data-dismissed`,
+  which `tooltips()` from `gamifiedui-utils` sets on Escape.
 - Contrast: `vintage` gets a darker `--color-gx-success`, `--color-gx-hp` and `--color-gx-xp`, and
   the default theme a darker `--color-gx-track`, so white on success reads at 4.5:1 and the HP, MP
   and XP fills stand out from their track at 3:1.

@@ -9,6 +9,8 @@ export { rollNumber } from './counter.js';
 export { quantity } from './quantity.js';
 export { cooldown, isCoolingDown } from './cooldown.js';
 export { burst, floatText } from './effects.js';
+export { dropdown } from './dropdown.js';
+export { tooltips } from './tooltip.js';
 export { sliderFill, tabs, videoPlayOverlay } from './controls.js';
 export { DAY_PART_ANGLES, dayCycle } from './daycycle.js';
 export { soundControl } from './sound.js';

@@ -370,6 +370,17 @@ export function datePicker(input, toggle, panel, options = {}) {
     panel.addEventListener('toggle', onToggle);
     input.addEventListener('change', readFields);
     options.endInput?.addEventListener('change', readFields);
+    // The fields are the source of truth, so a starting value goes into them when they are empty.
+    if (!isRange && options.value && !input.value)
+        input.value = format(options.value);
+    if (isRange && options.range && !input.value) {
+        const { start, end } = options.range;
+        input.value = format(start);
+        if (end && options.endInput)
+            options.endInput.value = format(end);
+        else if (end)
+            input.value += `${separator}${format(end)}`;
+    }
     readFields();
     return {
         calendar: cal,
