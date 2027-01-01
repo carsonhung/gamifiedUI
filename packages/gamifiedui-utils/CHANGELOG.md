@@ -1,6 +1,6 @@
 # gamifiedui-utils
 
-## 0.6.0 (unreleased)
+## 0.6.0
 
 - The license is now MIT. Earlier versions stay under the Apache License 2.0.
 - `gamepad({ root?, onPress?, onRelease?, onChange?, first?, isSwapped?, stickPush? })`: plays any page
