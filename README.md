@@ -53,7 +53,7 @@ npm i gamifiedui-css gamifiedui-icons tailwindcss @tailwindcss/vite
 No build step? Link the prebuilt stylesheets instead:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gamifiedui-css@0.5/dist/gamifiedui.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gamifiedui-css@0.6/dist/gamifiedui.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gamifiedui-icons@0.3/src/all.css">
 ```
 
@@ -64,7 +64,7 @@ out: it styles `gx-` classes only, apart from setting gamifiedUI's own variables
 `line-break: strict` on Chinese, Japanese and Korean pages.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gamifiedui-css@0.5/dist/gamifiedui-core.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/gamifiedui-css@0.6/dist/gamifiedui-core.min.css">
 ```
 
 ## What's inside
