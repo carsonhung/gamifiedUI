@@ -28,7 +28,7 @@ go to the separate 3D repo, not here.
 2. Copy module + test into `packages/<pkg>/src/`. Turn each host import into an option or
    parameter whose default equals the host's current value; copy only the types you need.
 3. Strip branding and domain wording; keep behaviour identical. Apply this repo's rules
-   (`gx-` prefix, motion, accessibility, licence headers via package NOTICE).
+   (`gx-` prefix, motion, accessibility, package LICENSE).
 4. Add Vitest to the package if missing; the ported tests must pass unchanged in intent.
 5. CHANGELOG: "Ported from <project> `<path>`." Bump the package version.
 6. In the host app: add the package dependency, replace the old file with a one-line

@@ -209,5 +209,4 @@ screen. For typewriter effects, split text with `Intl.Segmenter` (graphemes), no
 
 ## License
 
-[Apache License 2.0](LICENSE). Free for commercial use, with an explicit patent grant. See
-[NOTICE](NOTICE).
+[MIT](LICENSE). Free for any use, including commercial.

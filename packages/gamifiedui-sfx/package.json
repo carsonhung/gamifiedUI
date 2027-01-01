@@ -2,7 +2,7 @@
   "name": "gamifiedui-sfx",
   "version": "0.4.0",
   "description": "Procedural chiptune UI sound effects for gamifiedUI. Web Audio only: no audio files, no dependencies.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "funding": "https://github.com/sponsors/carsonhung",
   "author": "Carson Hung (https://github.com/carsonhung)",
   "repository": {
@@ -33,8 +33,7 @@
   "sideEffects": false,
   "files": [
     "dist",
-    "LICENSE",
-    "NOTICE"
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",

@@ -2,6 +2,7 @@
 
 ## 0.6.0 (unreleased)
 
+- The license is now MIT. Earlier versions stay under the Apache License 2.0.
 - `gamepad({ root?, onPress?, onRelease?, onChange?, first?, isSwapped?, stickPush? })`: plays any page
   from a controller. The stick or D-pad moves the focus to the nearest control, and the buttons press,
   go back and turn tabs. Presses are offered to the page as keys first, so the other helpers work too.

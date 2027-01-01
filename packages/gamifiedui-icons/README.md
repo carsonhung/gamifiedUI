@@ -128,5 +128,4 @@ them are stale.
 
 ## License
 
-All icons are original work for this project, under the [Apache License 2.0](LICENSE).
-See [NOTICE](NOTICE).
+All icons are original work for this project, under the [MIT License](LICENSE).

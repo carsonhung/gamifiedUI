@@ -14,7 +14,7 @@ const DIST = path.join(PKG, 'dist');
 const CHECK = process.argv.includes('--check');
 
 const { version } = JSON.parse(await readFile(path.join(PKG, 'package.json'), 'utf8'));
-const BANNER = `/*! gamifiedui-css v${version} | Apache-2.0 | https://github.com/carsonhung/gamifiedUI */\n`;
+const BANNER = `/*! gamifiedui-css v${version} | MIT | https://github.com/carsonhung/gamifiedUI */\n`;
 
 const range = (from, to, step = 1) => Array.from({ length: (to - from) / step + 1 }, (_, i) => from + i * step);
 const SPRITE_SIZES = [8, 12, 16, 24, 32, 48, 64, 96, 128];
