@@ -319,3 +319,16 @@ test('unplugging or destroying it lets go of everything', () => {
   assert.equal(windowEvents.listeners.length, 0);
   assert.equal(document.documentElement.hasAttribute('data-gx-pad'), false);
 });
+
+test('a panel the page focused gives way to the controls in it', () => {
+  const panel = place(el('section', { tabindex: '-1' }), 0, 0);
+  const [first, second] = [place(el('button'), 0, 0), place(el('button'), 0, 60)];
+  panel.append(first, second);
+  body.append(panel);
+  handle = gamepad();
+  tap(A);
+  assert.equal(focused(), first);
+  panel.focus();
+  tap(DOWN);
+  assert.equal(focused(), second);
+});
