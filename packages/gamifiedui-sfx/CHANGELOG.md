@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 (unreleased)
+
+- The license is now MIT. Earlier versions stay under the Apache License 2.0.
+
 ## 0.4.0
 
 - `music.play(name, { restart: true })` starts a theme from the top, e.g. to replay a fanfare.

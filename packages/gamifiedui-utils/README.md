@@ -108,4 +108,4 @@ itself, and typing text still needs a keyboard.
 
 ## License
 
-[Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
+[MIT](LICENSE).

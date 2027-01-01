@@ -1,5 +1,9 @@
 # gamifiedui-icons
 
+## 0.3.1 (unreleased)
+
+- The license is now MIT. Earlier versions stay under the Apache License 2.0.
+
 ## 0.3.0
 
 - Icons stay visible under `forced-colors: active` (Windows High Contrast), where they used to turn

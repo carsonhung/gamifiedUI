@@ -2,7 +2,7 @@
   "name": "gamifiedui-icons",
   "version": "0.3.0",
   "description": "16x16 pixel icons for gamifiedUI: common UI icons plus a Hong Kong set. Tailwind v4 utilities or plain CSS.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "funding": "https://github.com/sponsors/carsonhung",
   "author": "Carson Hung (https://github.com/carsonhung)",
   "repository": {
@@ -38,8 +38,7 @@
     "icons.json",
     "categories.json",
     "groups.json",
-    "LICENSE",
-    "NOTICE"
+    "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

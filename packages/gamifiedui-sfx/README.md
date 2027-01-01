@@ -138,4 +138,4 @@ Switching themes fades the old one out over `fade` seconds (0.4 by default; `cre
 
 ## License
 
-[Apache License 2.0](LICENSE).
+[MIT](LICENSE).

@@ -2,6 +2,7 @@
 
 ## 0.6.0 (unreleased)
 
+- The license is now MIT. Earlier versions stay under the Apache License 2.0.
 - The focus ring always shows while `gamepad()` from `gamifiedui-utils` is in use (`data-gx-pad` on `<html>`).
 
 ## 0.5.0

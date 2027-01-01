@@ -1,7 +1,7 @@
 # gamifiedUI
 
 [![Live demo](https://img.shields.io/badge/demo-live-f7c948)](https://carsonhung.github.io/gamifiedUI/)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8)](https://tailwindcss.com)
 
 **Game-style 2D / 2.5D UI for Tailwind CSS v4. Free and open source.**
@@ -190,4 +190,4 @@ everyone who contributes. *Game for a better world together.*
 
 ## License
 
-[Apache License 2.0](LICENSE). It is free for commercial use and includes an explicit patent grant. See [NOTICE](NOTICE).
+[MIT](LICENSE). Free for any use, including commercial, as long as the copyright and license notice stays with copies of the code.

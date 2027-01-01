@@ -1,19 +1,17 @@
 ---
-description: Project licence (Apache 2.0), notices, dependencies and porting modules from spatial / StoryTelling
-globs: LICENSE,NOTICE,**/package.json,**/README.md,packages/**
+description: Project licence (MIT), dependencies and porting modules from spatial / StoryTelling
+globs: LICENSE,**/package.json,**/README.md,packages/**
 alwaysApply: false
 ---
 
 # Licence and module sources
 
-- gamifiedUI is licensed under the **Apache License 2.0** (SPDX `Apache-2.0`), the same as
-  `track-changes`.
-- Every package has its own `LICENSE` (full Apache 2.0 text) and `NOTICE` (copyright line), both
-  listed in `files`. `"license"` in every `package.json` is `Apache-2.0`.
-- Keep `NOTICE` short: product name, copyright, attribution. Add a line only when bundled
-  third-party Apache-2.0 code requires its own NOTICE text to be carried.
+- gamifiedUI is licensed under the **MIT License** (SPDX `MIT`). Versions up to css 0.5, icons 0.3,
+  utils 0.5 and sfx 0.4 were released under Apache 2.0 and stay so.
+- Every package has its own `LICENSE`, listed in `files`. `"license"` in every `package.json` is `MIT`.
+- Bundled third-party code keeps its own licence text, and its NOTICE if it is Apache-2.0.
 - Dependencies must be permissive (MIT, Apache-2.0, ISC, BSD, OFL for fonts). No GPL/AGPL.
-- Contributions are accepted under Apache 2.0 section 5 (inbound = outbound); no CLA needed.
+- Contributions are accepted under the MIT License (inbound = outbound); no CLA needed.
 
 ## Porting modules from spatial and StoryTelling
 

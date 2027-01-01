@@ -38,5 +38,5 @@ body:
     attributes:
       label: Rights
       options:
-        - label: I made this design or have the right to share it under the Apache License 2.0.
+        - label: I made this design or have the right to share it under the MIT License.
           required: true

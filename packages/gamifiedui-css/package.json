@@ -2,7 +2,7 @@
   "name": "gamifiedui-css",
   "version": "0.5.0",
   "description": "Tailwind CSS v4 game UI: pixel-framed 2.5D buttons, panels, HP/MP/XP bars, dialogs, sprite and isometric utilities.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "author": "Carson Hung (https://github.com/carsonhung)",
   "funding": "https://github.com/sponsors/carsonhung",
   "repository": {
@@ -34,8 +34,7 @@
   "files": [
     "src",
     "dist",
-    "LICENSE",
-    "NOTICE"
+    "LICENSE"
   ],
   "scripts": {
     "build": "node scripts/build-cdn.mjs",

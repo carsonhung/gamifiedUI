@@ -73,5 +73,5 @@ trust if nothing is published through it within 2 days.
 
 ## Sponsor
 
-gamifiedUI is free under the Apache License 2.0. If it saves your team time, you can
+gamifiedUI is free under the MIT License. If it saves your team time, you can
 [sponsor the work on GitHub](https://github.com/sponsors/carsonhung).
