@@ -51,7 +51,10 @@ function topLayer() {
 /** The focused control, if it is one the pad can use inside root. */
 function focusedIn(root) {
     const node = document.activeElement;
-    return node && node !== root && root.contains(node) && node.matches(FOCUSABLE) && node.getClientRects().length > 0 ? node : null;
+    if (!node || node === root || !root.contains(node) || !node.matches(FOCUSABLE) || !node.getClientRects().length)
+        return null;
+    // A panel the page focused is not a control: taken for one, it would keep the focus from what is in it.
+    return node.getAttribute('tabindex') === '-1' && reachable(node).length ? null : node;
 }
 /** Presses a key for the page; true when something used it. */
 const sendKey = (target, type, key) => !target.dispatchEvent(new KeyboardEvent(type, { key, bubbles: true, cancelable: true }));
