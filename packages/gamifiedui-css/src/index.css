@@ -3,6 +3,7 @@
 @import "./shape.css";
 @import "./i18n.css";
 @import "./utilities.css";
+@import "./gamepad.css";
 @import "./components/button.css";
 @import "./components/panel.css";
 @import "./components/bar.css";

@@ -1,5 +1,9 @@
 # gamifiedui-css
 
+## 0.6.0 (unreleased)
+
+- The focus ring always shows while `gamepad()` from `gamifiedui-utils` is in use (`data-gx-pad` on `<html>`).
+
 ## 0.5.0
 
 - Tooltip: a `gx-tooltip` stays open while the pointer is on the tip, and hides with `data-dismissed`,

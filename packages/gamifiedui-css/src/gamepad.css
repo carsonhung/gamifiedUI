@@ -1,0 +1,9 @@
+/* While gamepad() from gamifiedui-utils is in use, <html> has data-gx-pad. The focus is then the
+   only cursor there is, so it always shows, even in browsers that hide the ring after a mouse click.
+   Imported before the components, so each one's own :focus-visible outline still wins. */
+@layer components {
+  [data-gx-pad] :where(button, a, input, select, textarea, summary, [tabindex]):focus {
+    outline: var(--gx-focus-width, var(--gx-px)) solid var(--color-gx-focus);
+    outline-offset: var(--gx-px);
+  }
+}

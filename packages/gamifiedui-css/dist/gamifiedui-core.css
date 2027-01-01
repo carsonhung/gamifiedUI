@@ -240,6 +240,11 @@
     border-radius: var(--gx-radius-control, 0);
   }
 
+  [data-gx-pad] :where(button, a, input, select, textarea, summary, [tabindex]):focus {
+    outline: var(--gx-focus-width, var(--gx-px)) solid var(--color-gx-focus);
+    outline-offset: var(--gx-px);
+  }
+
   .gx-btn {
     --gx-btn-bg: var(--color-gx-primary);
     --gx-btn-fg: var(--color-gx-on-primary);

@@ -64,6 +64,8 @@ export function gridNav(root: HTMLElement, { selector = DEFAULT_SELECTOR, onMove
       : e.key === 'End' ? (isCtrl ? last : Math.min(rowStart + cols - 1, last))
       : -1;
     if (next < 0) return;
+    // At an edge a gamepad's press goes on, so the pad can leave the grid; a real key must not scroll the page.
+    if (next === from && !e.isTrusted) return;
     e.preventDefault();
     if (next === from) return;
     focus(next);

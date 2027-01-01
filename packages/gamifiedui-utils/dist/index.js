@@ -15,6 +15,8 @@ export { sliderFill, tabs, videoPlayOverlay } from './controls.js';
 export { DAY_PART_ANGLES, dayCycle } from './daycycle.js';
 export { soundControl } from './sound.js';
 export { stat, statChip } from './stat.js';
+export { gamepad } from './gamepad.js';
+export { padNames } from './pad-nav.js';
 export { gridNav } from './grid.js';
 export { fitMapPlates, fitWidthZoom, mapZoom, zoomAround } from './map.js';
 export { formatTime, parseTime, timeList, timePicker, timeRange, } from './timepicker.js';

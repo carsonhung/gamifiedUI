@@ -30,7 +30,7 @@ motion, text appears at once, numbers jump, and decorative bursts are skipped.
 | Helper | What it does |
 |---|---|
 | `toast({ title, body?, tone?, icon?, duration?, limit?, dismissLabel?, stack? })` | Adds a `gx-toast` to the `gx-toast-stack` region, creating the region if needed. It pauses on hover and focus, and plays the exit animation before it is removed. `danger` uses `role="alert"`; every other tone uses `role="status"`. Returns `{ element, dismiss }`. |
-| `confirmDialog({ message, title?, confirmLabel?, cancelLabel?, tone?, scene?, className? })` | Asks a yes/no question in a `gx-dialog` and resolves `true` or `false`; use it instead of `window.confirm`, which itch.io and other iframes can block. `scene` goes in a `gx-dialog-scene` above the message (a portrait beside a `gx-textbox`). Cancel has focus first, and Escape cancels. |
+| `confirmDialog({ message, title?, confirmLabel?, cancelLabel?, tone?, scene?, className? })` | Asks a yes/no question in a `gx-dialog` and resolves `true` or `false`; use it instead of `window.confirm`, which iframes can block. `scene` goes in a `gx-dialog-scene` above the message (a portrait beside a `gx-textbox`). Cancel has focus first, and Escape cancels. |
 | `holdButton(button, { onPress, onRelease?, keys? })` | Makes a press-and-hold control for mini-games (pour, charge, heat). The pointer is captured, so a thumb that slides off keeps holding until it lifts; the long-press menu and the trailing click are cancelled; `data-pressed` keeps the button sunk while held. Space and Enter hold it while focused (`keys: []` when the game reads keys itself). Returns `{ isHeld, destroy }`. |
 | `typewriter(el, text, { charsPerSecond?, locale?, onDone? })` | Types text grapheme by grapheme (safe for emoji and CJK), slowing down for CJK. Returns `{ skip, cancel, done }`. |
 | `graphemes(text, locale?)` | Splits text into user-perceived characters with `Intl.Segmenter`. |
@@ -44,6 +44,8 @@ motion, text appears at once, numbers jump, and decorative bursts are skipped.
 | `dropdown(details, { onSelect? })` | Closes a `gx-dropdown` on Escape, on a click outside, when focus moves on, and when a `gx-menu-item` is chosen. Escape and choosing return focus to the summary. Returns `{ close, destroy }`. |
 | `tooltips()` | Lets Escape dismiss any `gx-tooltip` that is showing; it can show again once the pointer and focus have left. Call it once per page. Returns a cleanup function. |
 | `gridNav(root, { selector?, onMove? })` | Arrow-key cursor over a `gx-inventory` or `gx-card-grid`: one tab stop for the whole grid, arrows move by cell and by row using the columns the browser laid out, Home / End go to the row's ends and Ctrl+Home / End to the first and last cell. Call `refresh()` after adding or removing cells. Returns `{ focus, refresh, destroy }`. |
+| `gamepad({ root?, onPress?, onRelease?, onChange?, first?, isSwapped?, stickPush? })` | Plays the page from a controller; see [Controllers](#controllers). Returns `{ pad, names, isHeld, destroy }`. |
+| `padNames(brand, isSwapped?)` | What is printed on the buttons of an `xbox`, `playstation` or `nintendo` pad. |
 | `sliderFill(root?)` | Keeps `--gx-value` in sync on every `gx-slider` (for the WebKit fill). Returns a cleanup function. |
 | `dayCycle(el, { day, part, weather?, label? })` | Sets a `gx-daycycle` to a day (from 0), part (`morning`, `noon`, `afternoon`, `evening`, `night`) and weather (`clear`, `cloudy`, `rain`, `storm`; it adds the clouds part when needed). Each day adds a full turn, so the wheel always turns forward. `DAY_PART_ANGLES` holds the angle for each part. |
 | `stat(icon, value, label, { tone?, iconSize? })`, `statChip(icons, label, opts)` | Build a `gx-stat` (icon and number) or a framed `gx-stat-chip` (icons only). The label is the sentence the stat stands for: it becomes `aria-label` and `title`. Tones are `hp`, `mp`, `xp`, `gold`, `good`, `bad`, `muted`. |
@@ -59,6 +61,50 @@ motion, text appears at once, numbers jump, and decorative bursts are skipped.
 | `dropzone(zone, { onFiles, onReject?, accept?, maxSize?, multiple? })` | Adds drag and drop to a `gx-dropzone`. Dropped and picked files go through the same type, size and count checks. |
 | `formatBytes(n, locale?)`, `matchesAccept(file, accept)` | Upload helpers. |
 | `prefersReducedMotion(el?)`, `replay(el, attribute)` | Low-level motion helpers. `replay` restarts a `data-*` animation such as `data-bump`. |
+
+## Controllers
+
+One call makes a whole page playable from an Xbox, PlayStation, Nintendo or Steam Deck controller:
+
+```js
+import { gamepad } from 'gamifiedui-utils';
+
+gamepad();
+```
+
+| Button | What it does |
+|---|---|
+| Stick or D-pad | Moves the focus to the nearest control that way; held, it repeats. Left and right change a focused slider, number or list. With nothing further up or down, the page scrolls. |
+| `confirm` (bottom) | Presses the focused control. Held, it works a `holdButton()`. |
+| `back` (right) | Closes the open popover or dialog, as Escape does. |
+| `previousTab`, `nextTab` (shoulders) | Turn the nearest `role="tablist"`. |
+| Right stick | Scrolls. |
+| `third`, `fourth`, `view`, `menu` | Nothing by default; they are yours to use. |
+
+Presses reach the page as arrow, Enter and Escape keys first, so `gridNav`, `calendar`, `dropdown` and
+your own key handlers work as they are. The pad takes over on its first press, which only shows where
+the focus is, and the mouse or keyboard takes it back. Meanwhile `<html>` has `data-gx-pad="xbox"`
+(or `playstation`, `nintendo`), which you can use to show button hints.
+
+Handle what is special to your game in `onPress`, and return `null` from `root` while it moves by
+itself, such as on a map:
+
+```js
+const pad = gamepad({
+  root: (found) => (found === document.body && isWalking() ? null : found),
+  onPress(action) {
+    if (action === 'menu') return openPauseMenu(), true;
+    if (isWalking()) return walk(action), true;
+  },
+  // null when the player goes back to the mouse
+  onChange: (names) => showHints(names && `${names.confirm} Talk  ${names.back} Back`),
+});
+```
+
+`pad.isHeld('left')` suits movement on your own clock, and `pad.pad` is the browser's `Gamepad`, for
+example to make it rumble. Browsers only report a controller after one of its buttons is pressed, and
+an iframe needs `allow="gamepad"`. A list changes with left and right, because a page cannot open one
+itself, and typing text still needs a keyboard.
 
 ## License
 

@@ -5,12 +5,15 @@ const kebab = (name) => name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 
 /** One compound selector: tag, .class, [attr], [attr="value"]. */
 function matchesCompound(el, selector) {
-  const parts = selector.match(/^[a-z]+|\.[\w-]+|\[[^\]]+\]|:[\w-]+/g) ?? [];
+  const parts = selector.match(/^[a-z]+|^\*|\.[\w-]+|\[[^\]]+\]|:[\w-]+/g) ?? [];
   if (parts.join('') !== selector) throw new Error(`[test dom] unsupported selector "${selector}"`);
   return parts.every((part) => {
     if (part === ':hover') return el.isHovered;
     if (part === ':focus-within') return el.contains(document.activeElement);
     if (part === ':popover-open') return el.isPopoverOpen;
+    if (part === ':modal') return el.isModal;
+    if (part === ':disabled') return el.disabled;
+    if (part === '*') return true;
     if (part[0] === '.') return el.classList.contains(part.slice(1));
     if (part[0] === '[') {
       const [, name, value] = /^\[([\w-]+)(?:="([^"]*)")?\]$/.exec(part);
@@ -29,6 +32,9 @@ export class Element {
     this.listeners = [];
     this.isHovered = false;
     this.isPopoverOpen = false;
+    this.isModal = false;
+    /** [left, top, width, height] on the page; null while hidden. */
+    this.rect = [0, 0, 0, 0];
     this.value = '';
     this.tabIndex = -1;
     this.disabled = false;
@@ -51,6 +57,8 @@ export class Element {
     };
   }
 
+  get parentElement() { return this.parentNode; }
+  get isConnected() { return document.contains(this); }
   get className() { return this.getAttribute('class') ?? ''; }
   set className(value) { this.setAttribute('class', value); }
   get id() { return this.getAttribute('id') ?? ''; }
@@ -96,7 +104,10 @@ export class Element {
   }
   querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
 
-  addEventListener(type, listener, isCapture = false) { this.listeners.push({ type, listener, isCapture }); }
+  addEventListener(type, listener, options = false) {
+    const isCapture = typeof options === 'object' ? Boolean(options.capture) : options;
+    this.listeners.push({ type, listener, isCapture });
+  }
   removeEventListener(type, listener, isCapture = false) {
     this.listeners = this.listeners.filter((l) => l.type !== type || l.listener !== listener || l.isCapture !== isCapture);
   }
@@ -120,7 +131,20 @@ export class Element {
     path.slice(0, doesBubble ? undefined : 1).forEach((el) => run(el, false));
     return event;
   }
-  dispatchEvent(event) { this.fire(event.type); }
+  dispatchEvent(event) {
+    return !this.fire(event.type, event.key === undefined ? {} : { key: event.key }).defaultPrevented;
+  }
+  getBoundingClientRect() {
+    const [left, top, width, height] = this.rect ?? [0, 0, 0, 0];
+    return { left, top, right: left + width, bottom: top + height };
+  }
+  getClientRects() { return this.rect ? [this.rect] : []; }
+  scrollIntoView() {}
+  showModal() { this.open = this.isModal = true; }
+  close() {
+    this.open = this.isModal = false;
+    if (this.contains(document.activeElement)) document.activeElement = document.body;
+  }
   press(key, props = {}) { return this.fire('keydown', { key, ...props }); }
   click() {
     if (!this.disabled) this.fire('click');
