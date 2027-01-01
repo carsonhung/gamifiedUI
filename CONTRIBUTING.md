@@ -46,6 +46,31 @@ with screenshots or a palette and we can build it together.
   tokens and the shape hooks, and get a demo section (its code sample is generated from the
   markup) plus a selector in `scripts/check-css.mjs`.
 
+## Release to npm
+
+For maintainers. The [Publish workflow](.github/workflows/publish.yml) publishes every package
+whose version is not on npm yet, then tags each one (`gamifiedui-css@0.5.0`).
+
+1. In a pull request, bump the version and add its `CHANGELOG.md` heading:
+   `npm version X.Y.Z --no-git-tag-version --workspace=gamifiedui-css`. Merge it.
+2. On GitHub, open **Actions > Publish > Run workflow** on `master`. Leave **Publish** off to see
+   what would go out, or tick it to publish.
+3. If a run stops halfway, re-run its failed jobs. Versions already on npm are skipped.
+
+README CDN links must point at versions that exist, so update them after the release.
+
+### First-time setup
+
+npm has to trust the workflow once per package. Do this when a release is ready: npm drops the
+trust if nothing is published through it within 2 days.
+
+1. In the repository's **Settings > Environments**, create `npm` and limit its deployment branches
+   to `master`. Add yourself as a required reviewer if you want to approve each release.
+2. With npm 11.17 or later, signed in as a maintainer, run this for each of the four packages:
+   `npm trust github gamifiedui-css --repo carsonhung/gamifiedUI --file publish.yml --env npm --allow-publish`
+3. After the first release works, set each package's **Settings > Publishing access** on npm to
+   "Require two-factor authentication and disallow tokens".
+
 ## Sponsor
 
 gamifiedUI is free under the Apache License 2.0. If it saves your team time, you can
