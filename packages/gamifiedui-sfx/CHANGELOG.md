@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.1 (unreleased)
+## 0.4.1
 
 - The license is now MIT. Earlier versions stay under the Apache License 2.0.
 
