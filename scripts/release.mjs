@@ -62,7 +62,8 @@ if (problems.length) {
 if (args.has("--publish")) {
   const dryRun = args.has("--dry-run");
   for (const { name } of pending) {
-    const command = ["publish", `--workspace=${name}`, "--ignore-scripts", ...(dryRun ? ["--dry-run"] : [])];
+    // npm only says why it refused the workflow's identity ("oidc" lines) at the verbose level.
+    const command = ["publish", `--workspace=${name}`, "--ignore-scripts", "--loglevel=verbose", ...(dryRun ? ["--dry-run"] : [])];
     console.log(`\nnpm ${command.join(" ")}`);
     // npm is a .cmd file on Windows, which only starts through a shell.
     execFileSync("npm", command, { cwd: root, stdio: "inherit", shell: process.platform === "win32" });
