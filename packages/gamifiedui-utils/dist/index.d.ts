@@ -15,6 +15,8 @@ export { sliderFill, tabs, videoPlayOverlay, type TabsHandle } from './controls.
 export { DAY_PART_ANGLES, dayCycle, type DayCycleOptions, type DayPart, type DayWeather } from './daycycle.js';
 export { soundControl, type SoundControlHandle, type SoundControlOptions, type SoundTarget } from './sound.js';
 export { stat, statChip, type StatOptions, type StatTone } from './stat.js';
+export { gamepad, type GamepadHandle, type GamepadOptions } from './gamepad.js';
+export { padNames, type PadAction, type PadBrand, type PadDirection, type PadNames } from './pad-nav.js';
 export { gridNav, type GridNavHandle, type GridNavOptions } from './grid.js';
 export { fitMapPlates, fitWidthZoom, mapZoom, zoomAround, type MapZoomHandle, type MapZoomOptions, type ScrollPoint } from './map.js';
 export { formatTime, parseTime, timeList, timePicker, timeRange, type TimeListHandle, type TimeListLabels, type TimeListOptions, type TimeMode, type TimePickerHandle, type TimePickerOptions, type TimeRange, } from './timepicker.js';

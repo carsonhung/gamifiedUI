@@ -419,7 +419,7 @@ function setupDialogue(): void {
   byId('textbox').addEventListener('click', interact);
   window.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter' || e.repeat) return;
-    if (e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement) return;
+    if (e.target instanceof Element && e.target.closest('a, button, input, select, textarea, summary')) return;
     e.preventDefault();
     interact();
   });

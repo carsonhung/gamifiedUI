@@ -16,8 +16,8 @@ export interface ConfirmOptions {
 let nextId = 0;
 
 /**
- * Asks a yes/no question in a gx-dialog instead of window.confirm, which embeds such as
- * itch.io iframes can block. Resolves true only for the confirm button; Escape, the cancel
+ * Asks a yes/no question in a gx-dialog instead of window.confirm, which an
+ * iframe can block. Resolves true only for the confirm button; Escape, the cancel
  * button and closing the dialog any other way resolve false. Cancel has focus first, so a
  * stray Enter never confirms something destructive.
  */

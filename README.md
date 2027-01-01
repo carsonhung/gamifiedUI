@@ -17,13 +17,14 @@ Turn everyday components into game parts:
 - sprite animation and isometric scenes
 - 384 pixel icons, each with a stoppable animated version
 - optional chiptune sound effects, generated live with no audio files
+- one-call controller support for any page, with Xbox, PlayStation and Nintendo button names
 
 The core is CSS only, so it works with Vue, React, Svelte or plain HTML.
 
 **[Live demo](https://carsonhung.github.io/gamifiedUI/)**, in English, 繁中 and 简中. It includes
 **[Egg Waffle Warrior (雞蛋仔戰士)](https://carsonhung.github.io/gamifiedUI/eggette.html)**, a small
 Hong Kong egg waffle shop game built only from gamifiedUI classes, so you can play it in each theme.
-The full street game **[掃街 · 夜繽紛 (EatWellHK)](https://carsonks.itch.io/eatwellhk)** is also made
+The full street game **掃街 · 夜繽紛 (EatWellHK)** is also made
 with gamifiedUI.
 
 ## Quick start

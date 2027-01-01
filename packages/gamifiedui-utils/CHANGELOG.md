@@ -1,5 +1,12 @@
 # gamifiedui-utils
 
+## 0.6.0 (unreleased)
+
+- `gamepad({ root?, onPress?, onRelease?, onChange?, first?, isSwapped?, stickPush? })`: plays any page
+  from a controller. The stick or D-pad moves the focus to the nearest control, and the buttons press,
+  go back and turn tabs. Presses are offered to the page as keys first, so the other helpers work too.
+- `padNames(brand, isSwapped?)`: what is printed on an Xbox, PlayStation or Nintendo pad's buttons.
+
 ## 0.5.0
 
 - `dropdown(details, { onSelect? })`: closes a `gx-dropdown` on Escape, an outside click, focus moving
@@ -46,8 +53,8 @@
 - `holdButton(button, { onPress, onRelease?, keys? })`: press-and-hold for mini-games that
   keeps holding when a thumb slides off the button and blocks the phone long-press menu.
 - `confirmDialog({ message, title?, confirmLabel?, cancelLabel?, tone?, scene?, className? })`:
-  a yes/no question in a `gx-dialog` instead of `window.confirm`, which itch.io and other
-  iframes can block. Resolves `true` only for the confirm button; Cancel has focus first.
+  a yes/no question in a `gx-dialog` instead of `window.confirm`, which iframes can
+  block. Resolves `true` only for the confirm button; Cancel has focus first.
 
 ## 0.2.0
 

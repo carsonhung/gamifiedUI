@@ -6,6 +6,7 @@ import {
   cooldown,
   dropdown,
   floatText,
+  gamepad,
   isCoolingDown,
   quantity,
   rollNumber,
@@ -60,6 +61,27 @@ function randomInt(min: number, max: number): number {
   return Math.round(min + Math.random() * (max - min));
 }
 
+/** The whole demo plays from a controller; the hint names the buttons of the one in use. */
+function setupGamepad(): void {
+  const hint = byId('pad-hint');
+  const key = (label: string): HTMLElement => {
+    const kbd = document.createElement('kbd');
+    kbd.className = 'gx-kbd';
+    kbd.textContent = label;
+    return kbd;
+  };
+  const render = (): void => {
+    const { names } = pad;
+    if (!names) return hint.replaceChildren(t('padIdle'));
+    hint.replaceChildren(
+      key(names.confirm), t('padConfirm'), key(names.back), t('padBack'), key(names.previousTab), key(names.nextTab), t('padTabs'),
+    );
+  };
+  const pad = gamepad({ onChange: render });
+  onLocaleChange(render);
+  render();
+}
+
 function setupMenus(): void {
   const drawer = byId<HTMLDialogElement>('drawer');
   byId('open-drawer').addEventListener('click', () => drawer.showModal());
@@ -72,6 +94,7 @@ function setupMenus(): void {
     },
   });
   tooltips();
+  setupGamepad();
 
   const pages = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-page]'));
   let current = 1;
