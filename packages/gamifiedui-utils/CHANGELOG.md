@@ -1,5 +1,10 @@
 # gamifiedui-utils
 
+## 0.6.1
+
+- Published from GitHub with provenance, so npm shows the commit and workflow it was built from.
+- The README's CDN links point at 0.6.
+
 ## 0.6.0
 
 - The license is now MIT. Earlier versions stay under the Apache License 2.0.
