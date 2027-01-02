@@ -1,5 +1,9 @@
 # gamifiedui-icons
 
+## 0.3.2
+
+- Published from GitHub with provenance, so npm shows the commit and workflow it was built from.
+
 ## 0.3.1
 
 - The license is now MIT. Earlier versions stay under the Apache License 2.0.

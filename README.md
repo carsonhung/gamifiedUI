@@ -148,10 +148,10 @@ See the [gamifiedui-sfx README](packages/gamifiedui-sfx/README.md) for the sound
 
 | Package | Version | Contents |
 |---|---|---|
-| [`gamifiedui-css`](packages/gamifiedui-css) | 0.6.0 | Tokens, themes, components, particles, sprite and iso utilities, CDN build |
-| [`gamifiedui-icons`](packages/gamifiedui-icons) | 0.3.1 | 384 pixel icons in 30 categories, animated versions, SVGs, JSON metadata |
-| [`gamifiedui-utils`](packages/gamifiedui-utils) | 0.6.0 | Optional JavaScript helpers |
-| [`gamifiedui-sfx`](packages/gamifiedui-sfx) | 0.4.1 | Optional chiptune sound effects made with Web Audio, no audio files |
+| [`gamifiedui-css`](packages/gamifiedui-css) | 0.6.1 | Tokens, themes, components, particles, sprite and iso utilities, CDN build |
+| [`gamifiedui-icons`](packages/gamifiedui-icons) | 0.3.2 | 384 pixel icons in 30 categories, animated versions, SVGs, JSON metadata |
+| [`gamifiedui-utils`](packages/gamifiedui-utils) | 0.6.1 | Optional JavaScript helpers |
+| [`gamifiedui-sfx`](packages/gamifiedui-sfx) | 0.4.2 | Optional chiptune sound effects made with Web Audio, no audio files |
 | `gamifiedui-vue`, `gamifiedui-react` | Planned | Component wrappers |
 
 ## Development
